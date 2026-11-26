@@ -6,148 +6,221 @@
 <meta name="theme-color" content="#0a0a1a">
 <title>🥊 Punch Machine Pro</title>
 <style>
-:root{--bg:#0a0a1a;--card:rgba(30,30,60,.8);--green:#22c55e;--red:#ef4444;--blue:#60a5fa;--orange:#f59e0b;--text:#fff}
-*{box-sizing:border-box;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:radial-gradient(ellipse at top,#1a1a4a 0%,var(--bg) 60%);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;display:flex;justify-content:center;min-height:100vh;padding:12px}
-.container{width:100%;max-width:420px;text-align:center}
-h1{font-size:22px;margin:4px 0 0;font-weight:800;background:linear-gradient(135deg,#ff6b6b,#f59e0b,#22c55e,#60a5fa);background-size:300% 300%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:rainbow 4s linear infinite}
+:root{--bg:#07071a;--tier:#60a5fa;--green:#22c55e;--red:#ef4444;--blue:#60a5fa;--orange:#f59e0b;--gold:#fbbf24}
+*{box-sizing:border-box;touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+html,body{margin:0;height:100%;overflow-x:hidden}
+body{background:radial-gradient(ellipse at 50% 0%,#1d1d55 0%,var(--bg) 62%);color:#fff;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;display:flex;justify-content:center}
+#fx{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:60}
+#flash{position:fixed;inset:0;background:var(--tier);opacity:0;pointer-events:none;z-index:55}
+#flash.go{animation:flash .45s ease-out}
+@keyframes flash{0%{opacity:.5}100%{opacity:0}}
+
+.app{width:100%;max-width:420px;padding:12px 14px 18px;display:flex;flex-direction:column;align-items:center;text-align:center;will-change:transform}
+.app.shake{animation:shake .45s cubic-bezier(.36,.07,.19,.97)}
+@keyframes shake{
+  0%,100%{transform:translate(0,0) rotate(0)}
+  10%{transform:translate(calc(var(--s)*-1px),calc(var(--s)*.5px)) rotate(-.4deg)}
+  25%{transform:translate(calc(var(--s)*1px),calc(var(--s)*-.6px)) rotate(.4deg)}
+  40%{transform:translate(calc(var(--s)*-.8px),calc(var(--s)*.4px))}
+  55%{transform:translate(calc(var(--s)*.6px),calc(var(--s)*-.3px))}
+  75%{transform:translate(calc(var(--s)*-.3px),calc(var(--s)*.2px))}}
+
+/* header */
+.top{width:100%;display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+h1{font-size:19px;margin:0;font-weight:800;background:linear-gradient(135deg,#ff6b6b,#f59e0b,#22c55e,#60a5fa);background-size:300% 300%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:rainbow 5s linear infinite}
 @keyframes rainbow{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
-.subtitle{opacity:.7;font-size:12px;margin:2px 0 8px}
-.warn{display:none;padding:8px 12px;border-radius:10px;margin:6px 0;font-size:12px;text-align:left;line-height:1.4}
+.best{font-size:11px;padding:4px 10px;border-radius:14px;border:1px solid rgba(251,191,36,.45);color:var(--gold);background:rgba(251,191,36,.1);white-space:nowrap}
+.icon-btn{width:34px;height:34px;min-width:0;padding:0;border-radius:50%;font-size:15px;display:grid;place-items:center}
+
+.warn{display:none;width:100%;padding:8px 12px;border-radius:10px;margin:4px 0;font-size:12px;text-align:left;line-height:1.4}
 .warn.show{display:block}
 .warn.red{background:linear-gradient(135deg,#dc2626,#991b1b)}
 .warn.amber{background:linear-gradient(135deg,#b45309,#78350f)}
-.score-container{margin:6px 0 10px;padding:16px;background:var(--card);border-radius:18px;border:1px solid rgba(100,150,255,.3);box-shadow:0 8px 32px rgba(0,0,0,.4)}
-#score{font-family:'Arial Black',Impact,sans-serif;font-size:60px;font-weight:900;margin:0;line-height:1;background:linear-gradient(180deg,#fff,#ffb3b3);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-#score.punch{animation:punch .25s ease}
-@keyframes punch{0%,100%{transform:scale(1)}25%{transform:scale(1.15)}50%{transform:scale(.98)}75%{transform:scale(1.03)}}
-.score-label{font-size:10px;opacity:.6;margin-top:4px;text-transform:uppercase;letter-spacing:2px}
-.score-badge{display:inline-block;padding:3px 10px;margin-top:6px;background:rgba(34,197,94,.15);border:1px solid rgba(34,197,94,.4);border-radius:18px;font-size:10px;color:var(--green)}
-#status{font-size:13px;padding:8px 16px;background:rgba(45,45,85,.6);border-radius:24px;margin:6px 0 10px;min-height:34px;display:flex;align-items:center;justify-content:center;gap:7px;border:1px solid rgba(100,150,255,.25)}
-.dot{width:8px;height:8px;border-radius:50%;background:#555;flex:0 0 auto}
-.dot.ready{background:var(--green);box-shadow:0 0 8px var(--green)}
-.dot.punching{background:var(--red);animation:pulse .4s infinite}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
-.glove-wrap{width:110px;height:120px;margin:4px auto 8px;position:relative}
-.glove{width:100%;height:100%;transform-origin:bottom center}
-.glove.punching{animation:glovePunch .25s ease}
-@keyframes glovePunch{0%,100%{transform:scale(1)}40%{transform:scale(1.18) translateY(-8px)}}
-.glove svg{width:100%;height:100%;filter:drop-shadow(0 5px 10px rgba(0,0,0,.4))}
-.ring{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:90px;height:90px;border:3px solid transparent;border-radius:50%}
-.ring.active{animation:ring .35s ease-out}
-@keyframes ring{0%{border-color:rgba(255,107,107,.8);transform:translate(-50%,-50%) scale(.4);opacity:1}100%{border-color:transparent;transform:translate(-50%,-50%) scale(2);opacity:0}}
-.meter{position:relative;height:14px;background:rgba(255,255,255,.08);border-radius:8px;overflow:hidden;margin:4px 0 2px;border:1px solid rgba(100,150,255,.2)}
-.meter-fill{height:100%;width:0;background:linear-gradient(90deg,#22c55e,#f59e0b,#ef4444);transition:width .05s linear}
-.meter-thr{position:absolute;top:0;bottom:0;width:2px;background:#fff;opacity:.85}
-.meter-label{display:flex;justify-content:space-between;font-size:10px;opacity:.6;margin-bottom:8px}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0}
-.stat{background:rgba(35,35,70,.6);padding:8px 4px;border-radius:12px;border:1px solid rgba(100,150,255,.2)}
-.stat b{font-size:14px;color:var(--blue);display:block}
-.stat span{font-size:8px;opacity:.6;text-transform:uppercase}
-.sens{background:rgba(40,50,80,.35);border:1px solid rgba(100,150,255,.15);border-radius:12px;padding:10px 12px;margin:8px 0;text-align:left;font-size:12px}
-.sens label{display:flex;justify-content:space-between;margin-bottom:6px}
-.sens input{width:100%;accent-color:var(--orange)}
-.hint{font-size:10px;opacity:.6;margin-top:4px;display:flex;justify-content:space-between}
-.btn-group{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin:10px 0 14px}
-button{padding:11px 14px;border:1px solid rgba(100,116,139,.45);border-radius:12px;font-size:13px;font-weight:600;cursor:pointer;min-width:80px;background:linear-gradient(135deg,rgba(100,116,139,.25),rgba(70,85,110,.2));color:#fff;position:relative;z-index:10}
-button:active{transform:scale(.97)}
-button.primary{background:linear-gradient(135deg,var(--green),#15803d);box-shadow:0 4px 18px rgba(34,197,94,.4);border:none}
-button.primary:disabled{opacity:.6}
-button.danger{background:linear-gradient(135deg,var(--red),#b91c1c);border:none}
-button.on{outline:2px solid var(--orange)}
-.history h3{font-size:11px;opacity:.7;margin:0 0 7px;text-transform:uppercase;letter-spacing:1px}
-.history-list{display:flex;gap:5px;overflow-x:auto;padding:3px;scrollbar-width:none}
+
+/* stage */
+.stage{width:100%;padding:14px 12px 16px;border-radius:24px;background:linear-gradient(180deg,rgba(35,35,80,.75),rgba(20,20,50,.75));border:1px solid rgba(100,150,255,.25);box-shadow:0 10px 40px rgba(0,0,0,.45);position:relative;overflow:hidden;transition:border-color .4s,box-shadow .4s}
+.stage.armed{border-color:rgba(34,197,94,.5);box-shadow:0 10px 40px rgba(0,0,0,.45),0 0 28px rgba(34,197,94,.18)}
+.stage.hit{border-color:var(--tier);box-shadow:0 10px 40px rgba(0,0,0,.45),0 0 44px color-mix(in srgb,var(--tier) 55%,transparent)}
+.gauge{position:relative;width:100%;max-width:300px;margin:0 auto;aspect-ratio:200/118}
+.gauge svg{width:100%;height:100%;display:block;overflow:visible}
+.g-track{fill:none;stroke:rgba(255,255,255,.09);stroke-width:13;stroke-linecap:round}
+.g-fill{fill:none;stroke:url(#gg);stroke-width:13;stroke-linecap:round;filter:drop-shadow(0 0 6px var(--tier))}
+.g-tick{stroke:#fff;stroke-width:2;opacity:.8}
+.g-read{fill:#fff;font-size:15px;font-weight:800;text-anchor:middle;font-variant-numeric:tabular-nums}
+.g-unit{fill:rgba(255,255,255,.55);font-size:7px;text-anchor:middle;letter-spacing:1.5px}
+.g-label{fill:rgba(255,255,255,.45);font-size:6px;text-anchor:middle}
+.glove{position:absolute;left:50%;bottom:-2px;width:34%;transform:translateX(-50%);transform-origin:50% 100%}
+.glove svg{filter:drop-shadow(0 6px 10px rgba(0,0,0,.5))}
+.stage.armed .glove{animation:float 1.6s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-5px)}}
+.glove.hit{animation:gloveHit .38s cubic-bezier(.2,1.6,.4,1)!important}
+@keyframes gloveHit{0%{transform:translateX(-50%) scale(1)}25%{transform:translateX(-50%) translateY(-20px) scale(1.35) rotate(-8deg)}60%{transform:translateX(-50%) translateY(2px) scale(.94) rotate(3deg)}100%{transform:translateX(-50%) scale(1)}}
+.ring{position:absolute;left:50%;bottom:30px;width:90px;height:90px;border-radius:50%;border:4px solid var(--tier);opacity:0;pointer-events:none;transform:translate(-50%,50%) scale(.3)}
+.ring.go{animation:ring .6s ease-out}
+.ring.go.r2{animation-delay:.12s}
+@keyframes ring{0%{opacity:.9;transform:translate(-50%,50%) scale(.3)}100%{opacity:0;transform:translate(-50%,50%) scale(3.6)}}
+
+.score{font-family:'Arial Black',Impact,'Segoe UI',sans-serif;font-size:68px;line-height:1;margin:10px 0 0;font-weight:900;letter-spacing:2px;font-variant-numeric:tabular-nums;color:#fff;text-shadow:0 0 22px var(--tier),0 0 2px #fff;opacity:.55;transition:opacity .3s}
+.score.live{opacity:1}
+.score.pop{animation:scorePop .5s cubic-bezier(.2,1.8,.4,1)}
+@keyframes scorePop{0%{transform:scale(.8)}45%{transform:scale(1.22)}100%{transform:scale(1)}}
+.tier{height:30px;margin-top:6px;font-size:22px;font-weight:900;letter-spacing:3px;color:var(--tier);text-shadow:0 0 14px var(--tier);opacity:0}
+.tier.show{animation:tierIn 1.9s ease both}
+@keyframes tierIn{0%{opacity:0;transform:scale(.4) translateY(10px)}12%{opacity:1;transform:scale(1.25)}22%{transform:scale(1)}80%{opacity:1}100%{opacity:.55;transform:scale(1)}}
+.tier-sub{font-size:11px;opacity:.65;min-height:15px;margin-top:2px}
+
+.status{margin:10px auto 0;display:inline-flex;align-items:center;gap:8px;padding:7px 16px;border-radius:22px;background:rgba(45,45,90,.65);border:1px solid rgba(100,150,255,.25);font-size:13px;font-weight:600;min-height:32px}
+.dot{width:9px;height:9px;border-radius:50%;background:#555;flex:0 0 auto}
+.dot.ready{background:var(--green);box-shadow:0 0 10px var(--green);animation:pulse 1.2s infinite}
+.dot.punch{background:var(--red);box-shadow:0 0 10px var(--red);animation:pulse .3s infinite}
+.dot.wait{background:var(--orange);box-shadow:0 0 8px var(--orange)}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.5);opacity:.6}}
+.cool{height:4px;width:60%;margin:10px auto 0;background:rgba(255,255,255,.08);border-radius:2px;overflow:hidden;opacity:0;transition:opacity .2s}
+.cool.on{opacity:1}
+.cool i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--orange),var(--green))}
+
+/* stats / history */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%;margin:12px 0}
+.stat{background:rgba(35,35,75,.6);padding:9px 4px;border-radius:14px;border:1px solid rgba(100,150,255,.18)}
+.stat b{font-size:17px;color:var(--blue);display:block;font-variant-numeric:tabular-nums}
+.stat span{font-size:9px;opacity:.6;text-transform:uppercase;letter-spacing:1px}
+.stat b.bump{animation:bump .35s ease}
+@keyframes bump{50%{transform:scale(1.25);color:#fff}}
+.history{width:100%}
+.history h3{font-size:11px;opacity:.65;margin:0 0 7px;text-transform:uppercase;letter-spacing:1.5px;text-align:left}
+.history-list{display:flex;gap:6px;overflow-x:auto;padding:3px 2px;scrollbar-width:none;min-height:56px}
 .history-list::-webkit-scrollbar{display:none}
-.hi{flex:0 0 auto;padding:8px 12px;background:rgba(45,45,85,.5);border-radius:10px;min-width:62px;border:1px solid rgba(100,150,255,.15)}
-.hi.best{border:2px solid var(--orange)}
-.hi b{font-size:17px;color:var(--blue);display:block}
-.hi small{font-size:8px;opacity:.5}
-.modal{position:fixed;inset:0;background:rgba(5,5,20,.92);display:none;align-items:center;justify-content:center;z-index:1000;padding:18px}
-.modal.show{display:flex}
-.modal-content{background:linear-gradient(145deg,#1e1e45,#2a2a5a);padding:20px;border-radius:18px;max-width:320px;text-align:center;border:1px solid rgba(100,150,255,.35)}
-.modal h3{margin:0 0 10px}.modal p{opacity:.85;font-size:13px;margin:0 0 14px;line-height:1.4}
-.instructions{margin-top:12px;padding:10px 13px;background:rgba(40,50,80,.35);border-radius:12px;font-size:11px;line-height:1.4;text-align:left;border:1px solid rgba(100,150,255,.15)}
-.instructions strong{color:var(--blue)}.instructions ol{margin:6px 0 0 18px;padding:0}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.empty{font-size:11px;opacity:.4;align-self:center;padding:0 4px}
+.hi{flex:0 0 auto;padding:7px 11px;background:rgba(45,45,90,.5);border-radius:11px;min-width:64px;border:2px solid var(--c,rgba(100,150,255,.2));animation:chipIn .4s cubic-bezier(.2,1.6,.4,1)}
+@keyframes chipIn{from{opacity:0;transform:translateX(-14px) scale(.7)}to{opacity:1;transform:none}}
+.hi b{font-size:16px;color:var(--c,var(--blue));display:block;font-variant-numeric:tabular-nums}
+.hi small{font-size:8px;opacity:.55}
+.hi.rec{box-shadow:0 0 12px rgba(251,191,36,.5)}
+.foot{margin-top:14px;font-size:10px;opacity:.5;display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap}
+.link{background:none;border:none;color:#fff;text-decoration:underline;font-size:10px;opacity:.8;padding:4px;min-width:0;cursor:pointer}
+
+button{font:inherit;color:#fff;cursor:pointer}
+.icon-btn{border:1px solid rgba(100,116,139,.5);background:rgba(70,85,110,.25)}
+.big{padding:16px 40px;border:none;border-radius:16px;font-size:18px;font-weight:800;letter-spacing:1px;background:linear-gradient(135deg,var(--green),#15803d);box-shadow:0 6px 26px rgba(34,197,94,.5);animation:breathe 1.8s ease-in-out infinite}
+.big:disabled{opacity:.6;animation:none}
+.big:active{transform:scale(.96)}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+.ghost{padding:10px 18px;border-radius:12px;border:1px solid rgba(100,116,139,.5);background:rgba(70,85,110,.25);font-weight:600}
+
+/* overlays */
+.overlay{position:fixed;inset:0;z-index:80;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;background:radial-gradient(ellipse at 50% 30%,#22226a 0%,#07071a 70%);transition:opacity .5s,visibility .5s}
+.overlay.hide{opacity:0;visibility:hidden;pointer-events:none}
+.overlay h2{margin:0;font-size:30px;font-weight:900;background:linear-gradient(135deg,#ff6b6b,#f59e0b,#22c55e,#60a5fa);background-size:300% 300%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:rainbow 4s linear infinite}
+.overlay .hero{width:110px;animation:float2 2s ease-in-out infinite;filter:drop-shadow(0 10px 18px rgba(239,68,68,.45))}
+@keyframes float2{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-10px) rotate(4deg)}}
+.how{list-style:none;padding:0;margin:0;font-size:13px;line-height:1.7;opacity:.85;text-align:left}
+#count{z-index:90;background:rgba(7,7,26,.82);font-size:120px;font-weight:900;font-family:'Arial Black',Impact,sans-serif;color:var(--gold);text-shadow:0 0 40px var(--gold)}
+#count span{display:block;animation:cnt .8s ease-out both}
+@keyframes cnt{0%{opacity:0;transform:scale(2.4)}25%{opacity:1;transform:scale(1)}85%{opacity:1}100%{opacity:0;transform:scale(.8)}}
+#banner{position:fixed;top:-80px;left:50%;transform:translateX(-50%);z-index:95;padding:12px 26px;border-radius:30px;font-weight:900;font-size:18px;letter-spacing:2px;color:#2a1a00;background:linear-gradient(135deg,#fde68a,#fbbf24,#f59e0b);box-shadow:0 8px 30px rgba(251,191,36,.6);white-space:nowrap;transition:top .5s cubic-bezier(.2,1.5,.4,1)}
+#banner.show{top:16px}
+.modal-content{background:linear-gradient(145deg,#1e1e45,#2a2a5a);padding:22px;border-radius:18px;max-width:320px;text-align:center;border:1px solid rgba(100,150,255,.35)}
+.modal-content h3{margin:0 0 10px}.modal-content p{opacity:.85;font-size:13px;margin:0 0 14px;line-height:1.45}
+
+@media (max-height:700px){.score{font-size:54px}.gauge{max-width:250px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div class="container">
-  <h1>🥊 Punch Machine Pro</h1>
-  <p class="subtitle">Her yönde çalışır • Sertçe vur</p>
+<canvas id="fx"></canvas>
+<div id="flash"></div>
+<div id="banner">🎉 YENİ REKOR!</div>
+
+<div class="app" id="app">
+  <div class="top">
+    <h1>🥊 Punch Machine Pro</h1>
+    <div style="display:flex;gap:8px;align-items:center">
+      <span class="best" id="bestBadge">🏆 0000</span>
+      <button type="button" class="icon-btn" id="muteBtn" aria-label="Ses">🔊</button>
+    </div>
+  </div>
 
   <div class="warn red" id="httpsWarn">⚠️ Sensörler için <b>HTTPS</b> gerekir. Dosyayı doğrudan açmak yerine HTTPS bir adrese yükle (GitHub Pages, Netlify vb.).</div>
   <div class="warn amber" id="noDataWarn">⚠️ Sensörden veri gelmiyor. Chrome'da: Site ayarları → <b>Hareket sensörleri</b> → İzin ver. iPhone'da: Ayarlar → Safari → Hareket ve Yönelim Erişimi açık olmalı.</div>
 
-  <div class="score-container">
-    <div id="score">0000</div>
-    <div class="score-label">Maksimum Skor</div>
-    <div class="score-badge" id="badge">🔄 Hazır</div>
-  </div>
-
-  <div id="status"><span class="dot" id="dot"></span><span id="statusText">📱 "Başlat" butonuna dokun</span></div>
-
-  <div class="glove-wrap">
-    <div class="glove" id="glove">
-      <svg viewBox="0 0 100 120" xmlns="http://www.w3.org/2000/svg">
-        <defs><linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#ff6b6b"/><stop offset="50%" stop-color="#ef4444"/><stop offset="100%" stop-color="#b91c1c"/>
-        </linearGradient></defs>
-        <rect x="35" y="95" width="30" height="20" rx="4" fill="#374151"/>
-        <ellipse cx="50" cy="55" rx="38" ry="42" fill="url(#g)" stroke="#991b1b" stroke-width="2"/>
-        <ellipse cx="50" cy="35" rx="32" ry="28" fill="url(#g)" stroke="#991b1b" stroke-width="1.5"/>
-        <ellipse cx="22" cy="62" rx="14" ry="18" fill="url(#g)" stroke="#991b1b" stroke-width="1.5"/>
+  <div class="stage" id="stage">
+    <div class="gauge">
+      <svg viewBox="0 0 200 118" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="gg" gradientUnits="userSpaceOnUse" x1="20" y1="0" x2="180" y2="0">
+            <stop offset="0%" stop-color="#22c55e"/><stop offset="55%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#ef4444"/>
+          </linearGradient>
+        </defs>
+        <path class="g-track" d="M20 100 A80 80 0 0 1 180 100" pathLength="100"/>
+        <path class="g-fill" id="gFill" d="M20 100 A80 80 0 0 1 180 100" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/>
+        <line class="g-tick" id="gTick" x1="0" y1="0" x2="0" y2="0"/>
+        <text class="g-read" x="100" y="58" id="gRead">0.0</text>
+        <text class="g-unit" x="100" y="68">GÜÇ · m/s²</text>
       </svg>
+      <div class="ring" id="ring"></div><div class="ring r2" id="ring2"></div>
+      <div class="glove" id="glove">
+        <svg viewBox="0 0 100 120" xmlns="http://www.w3.org/2000/svg">
+          <defs><linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#ff6b6b"/><stop offset="50%" stop-color="#ef4444"/><stop offset="100%" stop-color="#b91c1c"/>
+          </linearGradient></defs>
+          <rect x="35" y="95" width="30" height="20" rx="4" fill="#374151"/>
+          <ellipse cx="50" cy="55" rx="38" ry="42" fill="url(#g)" stroke="#991b1b" stroke-width="2"/>
+          <ellipse cx="50" cy="35" rx="32" ry="28" fill="url(#g)" stroke="#991b1b" stroke-width="1.5"/>
+          <ellipse cx="22" cy="62" rx="14" ry="18" fill="url(#g)" stroke="#991b1b" stroke-width="1.5"/>
+        </svg>
+      </div>
     </div>
-    <div class="ring" id="ring"></div>
-  </div>
 
-  <div class="meter"><div class="meter-fill" id="meterFill"></div><div class="meter-thr" id="meterThr"></div></div>
-  <div class="meter-label"><span>Canlı ivme</span><span>Beyaz çizgi = vuruş eşiği</span></div>
+    <div class="score" id="score">0000</div>
+    <div class="tier" id="tier"></div>
+    <div class="tier-sub" id="tierSub"></div>
+    <div class="status"><span class="dot" id="dot"></span><span id="statusText">Hazırlanıyor...</span></div>
+    <div class="cool" id="cool"><i id="coolFill"></i></div>
+  </div>
 
   <div class="stats">
-    <div class="stat"><b id="vLive">0.0</b><span>İvme</span></div>
-    <div class="stat"><b id="vPeak">0.0</b><span>Son tepe</span></div>
-    <div class="stat"><b id="vHz">0</b><span>Hz</span></div>
-    <div class="stat"><b id="vState">⏳</b><span>Durum</span></div>
-  </div>
-
-  <div class="sens">
-    <label><span>🎚️ Hassasiyet</span><span id="sensVal">%50</span></label>
-    <input type="range" id="sens" min="0" max="100" value="50">
-    <div class="hint"><span>Daha az hassas</span><span>Daha hassas</span></div>
-  </div>
-
-  <div class="btn-group">
-    <button type="button" class="primary" id="startBtn">🚀 Başlat</button>
-    <button type="button" id="calibBtn">🎯 Kalibre</button>
-    <button type="button" id="testBtn">🧪 Test</button>
-    <button type="button" class="danger" id="resetBtn">♻️ Reset</button>
+    <div class="stat"><b id="sCount">0</b><span>Vuruş</span></div>
+    <div class="stat"><b id="sAvg">0</b><span>Ortalama</span></div>
+    <div class="stat"><b id="sPeak">0.0</b><span>Son güç</span></div>
   </div>
 
   <div class="history">
-    <h3>🏆 Son Vuruşlar <span id="bestBadge"></span></h3>
+    <h3>Son Vuruşlar</h3>
     <div class="history-list" id="historyList"></div>
   </div>
 
-  <div class="instructions">
-    <strong>Nasıl Kullanılır:</strong>
-    <ol>
-      <li>🚀 "Başlat" → izin ver</li>
-      <li>📱 Telefonu sıkıca tut, ekran açık kalsın</li>
-      <li>👊 Sertçe yumruk at (yön fark etmez)</li>
-      <li>🎯 Algılamazsa "Kalibre" ile 3 yumruk at ya da hassasiyeti artır</li>
-    </ol>
+  <div class="foot">
+    <span id="sensInfo">📡 sensör bekleniyor</span>
+    <button type="button" class="link" id="resetBtn">Rekoru sıfırla</button>
   </div>
 </div>
 
-<div class="modal" id="modal">
+<!-- Açılış ekranı -->
+<div class="overlay" id="start">
+  <svg class="hero" viewBox="0 0 100 120" xmlns="http://www.w3.org/2000/svg">
+    <rect x="35" y="95" width="30" height="20" rx="4" fill="#374151"/>
+    <ellipse cx="50" cy="55" rx="38" ry="42" fill="url(#g)" stroke="#991b1b" stroke-width="2"/>
+    <ellipse cx="50" cy="35" rx="32" ry="28" fill="url(#g)" stroke="#991b1b" stroke-width="1.5"/>
+    <ellipse cx="22" cy="62" rx="14" ry="18" fill="url(#g)" stroke="#991b1b" stroke-width="1.5"/>
+  </svg>
+  <h2>PUNCH MACHINE</h2>
+  <ul class="how">
+    <li>📱 Telefonu sıkıca tut</li>
+    <li>⏱️ 3 saniyelik geri sayımı bekle</li>
+    <li>👊 Tek seferde, olabildiğince sert vur</li>
+  </ul>
+  <button type="button" class="big" id="startBtn">🚀 BAŞLA</button>
+</div>
+
+<div class="overlay hide" id="count"><span id="countNum">3</span></div>
+
+<div class="overlay hide" id="modal">
   <div class="modal-content">
     <h3>🔐 Sensör Erişimi</h3>
     <p>Yumruğu algılamak için hareket sensörü iznine ihtiyaç var. İzin verilmedi ya da reddedildi.</p>
     <div style="display:flex;gap:8px;justify-content:center">
-      <button type="button" class="primary" id="grantBtn">✅ Tekrar Dene</button>
-      <button type="button" id="denyBtn">Kapat</button>
+      <button type="button" class="big" style="font-size:14px;padding:11px 20px;animation:none" id="grantBtn">✅ Tekrar Dene</button>
+      <button type="button" class="ghost" id="denyBtn">Kapat</button>
     </div>
   </div>
 </div>
@@ -159,15 +232,21 @@ button.on{outline:2px solid var(--orange)}
 
   // ===== AYARLAR =====
   const CFG = {
-    THR_MIN: 6,          // en hassas eşik (m/s²)
-    THR_MAX: 30,         // en az hassas eşik
+    THRESHOLD: 15,       // SABİT vuruş eşiği (m/s²): herkes için aynı, ayarlanamaz
+    METER_MAX: 60,       // güç göstergesinin ölçeği (m/s²)
     WINDOW_MS: 180,      // eşik aşıldıktan sonra tepe arama süresi
-    COOLDOWN_MS: 700,    // geri çekme sarsıntısını yoksaymak için
-    CALIB_THR: 5,        // kalibrasyon sırasında düşük eşik
-    CALIB_PUNCHES: 3,
+    COOLDOWN_MS: 1500,   // sonucu göster + geri çekme sarsıntısını yoksay
     SCORE_CAP: 9999,
-    HISTORY_MAX: 10
+    HISTORY_MAX: 12
   };
+  const TIERS = [
+    { max: 600,      name: 'HAFİF',    emoji: '👍', color: '#60a5fa' },
+    { max: 1200,     name: 'İYİ',      emoji: '🔥', color: '#22c55e' },
+    { max: 2200,     name: 'SERT',     emoji: '💥', color: '#f59e0b' },
+    { max: 3500,     name: 'ÇOK SERT', emoji: '⚡', color: '#ef4444' },
+    { max: Infinity, name: 'EFSANE',   emoji: '🏆', color: '#fbbf24' }
+  ];
+  const REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const store = {
     get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : v; } catch { return d; } },
@@ -176,46 +255,145 @@ button.on{outline:2px solid var(--orange)}
   };
 
   const S = {
-    ready: false, mode: 'idle', coolUntil: 0,
-    lin: 0, peak: 0, winStart: 0,
-    g: null, evCount: 0, hz: 0, lastHzT: performance.now(), lastUI: 0,
-    thr: parseFloat(store.get('punch_thr', '16')),
+    ready: false, armed: false, mode: 'idle', coolStart: 0, coolUntil: 0,
+    lin: 0, peak: 0, winStart: 0, g: null,
+    evCount: 0, hz: 0, lastHzT: performance.now(), lastInfo: 0,
     best: parseInt(store.get('punch_best', '0'), 10) || 0,
-    history: [], calib: null, wakeLock: null
+    history: [], count: 0, total: 0,
+    gv: 0, hold: 0, holdUntil: 0, shown: 0, wakeLock: null
   };
 
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const rand = (a, b) => a + Math.random() * (b - a);
   const mag3 = (x, y, z) => Math.sqrt(x * x + y * y + z * z);
   const fmt = v => Math.floor(clamp(v, 0, CFG.SCORE_CAP)).toString().padStart(4, '0');
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  const tierOf = s => TIERS.find(t => s < t.max);
+  const calcScore = peak => clamp(Math.round(Math.pow(peak, 1.6) * 6), 50, CFG.SCORE_CAP);
 
-  // Hassasiyet (0-100) <-> eşik (THR_MAX..THR_MIN)
-  const thrToSens = t => Math.round((CFG.THR_MAX - t) / (CFG.THR_MAX - CFG.THR_MIN) * 100);
-  const sensToThr = s => CFG.THR_MAX - (s / 100) * (CFG.THR_MAX - CFG.THR_MIN);
+  // ===== SES (WebAudio ile üretilir, dosya gerekmez) =====
+  let AC = null, muted = store.get('punch_mute', '0') === '1';
+  function audioInit() {
+    try {
+      AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+      if (AC.state === 'suspended') AC.resume();
+    } catch {}
+  }
+  function tone(freq, dur, type, vol, slideTo, delay) {
+    if (!AC || muted) return;
+    const t0 = AC.currentTime + (delay || 0);
+    const o = AC.createOscillator(), g = AC.createGain();
+    o.type = type || 'sine';
+    o.frequency.setValueAtTime(freq, t0);
+    if (slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, t0 + dur);
+    g.gain.setValueAtTime(vol, t0);
+    g.gain.exponentialRampToValueAtTime(0.001, t0 + dur);
+    o.connect(g); g.connect(AC.destination);
+    o.start(t0); o.stop(t0 + dur + 0.02);
+  }
+  function noise(dur, vol) {
+    if (!AC || muted) return;
+    const len = Math.floor(AC.sampleRate * dur), buf = AC.createBuffer(1, len, AC.sampleRate), d = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len);
+    const src = AC.createBufferSource(), g = AC.createGain();
+    src.buffer = buf; g.gain.value = vol; src.connect(g); g.connect(AC.destination); src.start();
+  }
+  const sfx = {
+    beep: hi => tone(hi ? 988 : 440, hi ? 0.35 : 0.12, 'square', 0.1),
+    punch: p => {
+      tone(170 + p * 50, 0.3, 'sine', 0.55, 38);
+      noise(0.14, 0.2 + p * 0.35);
+      if (p > 0.45) tone(1000, 0.09, 'square', 0.07, 260);
+    },
+    record: () => [523, 659, 784, 1047, 1319].forEach((f, i) => tone(f, 0.22, 'triangle', 0.18, null, i * 0.09))
+  };
 
-  function setStatus(txt, punching) {
-    $('statusText').textContent = txt;
-    $('dot').className = 'dot ' + (punching ? 'punching' : 'ready');
+  // ===== PARÇACIKLAR (canvas) =====
+  const cv = $('fx'), ctx = cv.getContext('2d');
+  let parts = [];
+  function resizeCanvas() {
+    const d = Math.min(window.devicePixelRatio || 1, 2);
+    cv.width = innerWidth * d; cv.height = innerHeight * d;
+    ctx.setTransform(d, 0, 0, d, 0, 0);
   }
-  function setBadge(txt, col) {
-    const b = $('badge'); b.textContent = txt;
-    b.style.color = col || '#22c55e'; b.style.borderColor = (col || '#22c55e') + '66';
+  addEventListener('resize', resizeCanvas); resizeCanvas();
+
+  function burst(x, y, n, color, power) {
+    if (REDUCED) n = Math.min(n, 8);
+    for (let i = 0; i < n; i++) {
+      const a = rand(0, Math.PI * 2), sp = rand(2, 5 + power * 9);
+      parts.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 2, life: 0, max: rand(28, 60),
+                   size: rand(2, 5), color, g: 0.16, kind: 'spark' });
+    }
   }
-  function refreshThrUI() {
-    const s = clamp(thrToSens(S.thr), 0, 100);
-    $('sens').value = s; $('sensVal').textContent = '%' + s;
-    $('meterThr').style.left = clamp(S.thr / (CFG.THR_MAX * 1.2) * 100, 0, 100) + '%';
+  function confetti(n) {
+    if (REDUCED) return;
+    const cols = ['#fbbf24', '#ef4444', '#22c55e', '#60a5fa', '#f472b6', '#fff'];
+    for (let i = 0; i < n; i++) {
+      parts.push({ x: rand(0, innerWidth), y: rand(-60, -10), vx: rand(-1.2, 1.2), vy: rand(1.5, 4), life: 0,
+                   max: rand(110, 190), size: rand(5, 9), color: cols[i % cols.length], g: 0.045,
+                   rot: rand(0, 6.28), vr: rand(-0.25, 0.25), kind: 'conf' });
+    }
+  }
+  function drawParts() {
+    ctx.clearRect(0, 0, innerWidth, innerHeight);
+    for (let i = parts.length - 1; i >= 0; i--) {
+      const p = parts[i];
+      p.life++;
+      if (p.life >= p.max) { parts.splice(i, 1); continue; }
+      p.vy += p.g; p.x += p.vx; p.y += p.vy;
+      if (p.kind === 'conf') { p.vx *= 0.99; p.rot += p.vr; }
+      ctx.globalAlpha = 1 - p.life / p.max;
+      ctx.fillStyle = p.color;
+      if (p.kind === 'conf') {
+        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+        ctx.fillRect(-p.size / 2, -p.size / 4, p.size, p.size / 2); ctx.restore();
+      } else {
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.size * (1 - p.life / p.max * 0.5), 0, 6.283); ctx.fill();
+      }
+    }
+    ctx.globalAlpha = 1;
   }
 
-  // ===== SKOR =====
-  // Tepe ivmeye göre üstel ölçek: eşik ~150, çok sert yumruk (~50 m/s²) ~3000+
-  function calcScore(peak) {
-    return clamp(Math.round(Math.pow(peak, 1.6) * 6), 50, CFG.SCORE_CAP);
+  // ===== ARAYÜZ YARDIMCILARI =====
+  function setStatus(txt, kind) { $('statusText').textContent = txt; $('dot').className = 'dot ' + (kind || 'ready'); }
+  function retrigger(el, cls, ms) {
+    el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls);
+    if (ms) setTimeout(() => el.classList.remove(cls), ms);
+  }
+  function setTierColor(c) { document.documentElement.style.setProperty('--tier', c); }
+  function setReady() {
+    S.mode = 'idle';
+    $('stage').classList.remove('hit'); $('stage').classList.add('armed');
+    $('cool').classList.remove('on');
+    setStatus('Hazır — vur! 🥊', 'ready');
+  }
+  function updateBest() { $('bestBadge').textContent = '🏆 ' + fmt(S.best); }
+  function bump(el) { retrigger(el, 'bump', 400); }
+
+  function placeTick() {
+    const f = CFG.THRESHOLD / CFG.METER_MAX, th = Math.PI * (1 - f);
+    const x1 = 100 + 72 * Math.cos(th), y1 = 100 - 72 * Math.sin(th);
+    const x2 = 100 + 90 * Math.cos(th), y2 = 100 - 90 * Math.sin(th);
+    const t = $('gTick');
+    t.setAttribute('x1', x1); t.setAttribute('y1', y1); t.setAttribute('x2', x2); t.setAttribute('y2', y2);
   }
 
-  // ===== EFEKTLER =====
-  function fx() {
-    const add = (el, cls, ms) => { el.classList.add(cls); setTimeout(() => el.classList.remove(cls), ms); };
-    add($('glove'), 'punching', 260); add($('ring'), 'active', 360); add($('score'), 'punch', 260);
+  // ===== ANA DÖNGÜ (çizim) =====
+  function loop() {
+    const now = performance.now();
+    const holding = now < S.holdUntil;
+    const target = holding ? S.hold : clamp(S.lin / CFG.METER_MAX, 0, 1);
+    S.gv += (target - S.gv) * (target > S.gv ? 0.55 : 0.07);
+    $('gFill').setAttribute('stroke-dashoffset', (100 * (1 - S.gv)).toFixed(2));
+    $('gRead').textContent = (S.gv * CFG.METER_MAX).toFixed(1);
+
+    if (S.mode === 'cool') {
+      const p = clamp((now - S.coolStart) / (S.coolUntil - S.coolStart), 0, 1);
+      $('coolFill').style.width = (p * 100) + '%';
+    }
+    drawParts();
+    requestAnimationFrame(loop);
   }
 
   // ===== SENSÖR =====
@@ -224,106 +402,125 @@ button.on{outline:2px solid var(--orange)}
     const t = performance.now();
     S.evCount++;
 
-    // 1) Yerçekimsiz ivme varsa onu kullan, yoksa yerçekimini filtreleyerek çıkar
+    // Yerçekimsiz ivme varsa onu kullan, yoksa yerçekimini filtreleyerek çıkar
     let ax, ay, az;
     const a = e.acceleration;
-    if (a && a.x != null && a.y != null && a.z != null) {
-      ax = a.x; ay = a.y; az = a.z;
-    } else {
+    if (a && a.x != null && a.y != null && a.z != null) { ax = a.x; ay = a.y; az = a.z; }
+    else {
       const g = e.accelerationIncludingGravity;
       if (!g || g.x == null) return;
       if (!S.g) S.g = { x: g.x, y: g.y, z: g.z };
       S.g.x += 0.1 * (g.x - S.g.x); S.g.y += 0.1 * (g.y - S.g.y); S.g.z += 0.1 * (g.z - S.g.z);
       ax = g.x - S.g.x; ay = g.y - S.g.y; az = g.z - S.g.z;
     }
-    const raw = mag3(ax, ay, az);
-    S.lin = S.lin * 0.3 + raw * 0.7; // hafif yumuşatma, tepeyi yutmaz
+    S.lin = S.lin * 0.3 + mag3(ax, ay, az) * 0.7;
 
-    // 2) Durum makinesi (dönme/gyro şartı YOK — yumruk atarken telefon zaten döner)
-    const thr = S.calib ? CFG.CALIB_THR : S.thr;
-    if (S.mode === 'cool' && t >= S.coolUntil) {
-      S.mode = 'idle'; $('vState').textContent = '✅'; setStatus(S.calib ? calibMsg() : '✅ Hazır — vur! 🥊');
+    if (t - S.lastHzT >= 1000) {
+      S.hz = S.evCount; S.evCount = 0; S.lastHzT = t;
+      $('sensInfo').textContent = '📡 ' + S.hz + ' Hz · eşik ' + CFG.THRESHOLD + ' m/s²';
     }
-    if (S.mode === 'idle' && S.lin >= thr) {
+    if (!S.armed) return;
+
+    if (S.mode === 'cool' && t >= S.coolUntil) setReady();
+    if (S.mode === 'idle' && S.lin >= CFG.THRESHOLD) {
       S.mode = 'rec'; S.peak = S.lin; S.winStart = t;
-      setStatus('💥 Vuruş!', true); $('vState').textContent = '👊';
+      setStatus('💥 Vuruş!', 'punch');
     }
     if (S.mode === 'rec') {
       if (S.lin > S.peak) S.peak = S.lin;
       if (t - S.winStart >= CFG.WINDOW_MS) finishPunch(S.peak);
     }
-
-    // 3) Hz hesabı + arayüz (50ms'de bir)
-    if (t - S.lastHzT >= 1000) { S.hz = S.evCount; S.evCount = 0; S.lastHzT = t; }
-    if (t - S.lastUI > 50) {
-      S.lastUI = t;
-      $('vLive').textContent = S.lin.toFixed(1);
-      $('vHz').textContent = S.hz;
-      $('meterFill').style.width = clamp(S.lin / (CFG.THR_MAX * 1.2) * 100, 0, 100) + '%';
-    }
   }
 
-  function calibMsg() { return `🎯 Kalibre: yumruk ${S.calib.peaks.length + 1}/${CFG.CALIB_PUNCHES}`; }
-
+  // ===== VURUŞ SONUCU =====
   function finishPunch(peak) {
-    S.mode = 'cool'; S.coolUntil = performance.now() + CFG.COOLDOWN_MS;
-    $('vPeak').textContent = peak.toFixed(1);
+    const now = performance.now();
+    S.mode = 'cool'; S.coolStart = now; S.coolUntil = now + CFG.COOLDOWN_MS;
+    const p = clamp(peak / CFG.METER_MAX, 0, 1);
+    S.hold = p; S.holdUntil = now + CFG.COOLDOWN_MS + 500;
 
-    if (S.calib) {
-      S.calib.peaks.push(peak);
-      if (S.calib.peaks.length >= CFG.CALIB_PUNCHES) {
-        const avg = S.calib.peaks.reduce((x, y) => x + y, 0) / S.calib.peaks.length;
-        S.thr = clamp(avg * 0.5, CFG.THR_MIN, CFG.THR_MAX);
-        store.set('punch_thr', S.thr.toFixed(1));
-        S.calib = null; $('calibBtn').classList.remove('on');
-        refreshThrUI(); setBadge('✅ Kalibre: eşik ' + S.thr.toFixed(1));
-        setStatus('✅ Kalibrasyon bitti! Şimdi vur 🥊');
-      } else {
-        setStatus(`👍 ${peak.toFixed(1)} • ${calibMsg()}`);
-      }
-      vibrate([20]);
-      return;
-    }
+    const score = calcScore(peak), tier = tierOf(score);
+    const isRecord = score > S.best, prevBest = S.best;
+    setTierColor(tier.color);
 
-    const score = calcScore(peak);
+    // sayılar
+    S.count++; S.total += score;
+    $('sCount').textContent = S.count; bump($('sCount'));
+    $('sAvg').textContent = Math.round(S.total / S.count); bump($('sAvg'));
+    $('sPeak').textContent = peak.toFixed(1); bump($('sPeak'));
     animateScore(score);
-    addHistory(score);
-    const emoji = score < 200 ? '👍' : score < 800 ? '🔥' : score < 2500 ? '💥' : '🏆';
-    setStatus(`${emoji} ${score}!`);
-    vibrate([15, 8, clamp(20 + score * 0.02, 20, 120), 8, 40]);
-    fx();
+
+    // seviye yazısı
+    const tierEl = $('tier');
+    tierEl.textContent = tier.emoji + ' ' + tier.name;
+    tierEl.classList.remove('show'); void tierEl.offsetWidth; tierEl.classList.add('show');
+    $('tierSub').textContent = isRecord ? '✨ Yeni kişisel rekor!' : (prevBest ? 'Rekorun %' + Math.round(score / prevBest * 100) + "'si" : '');
+
+    // görsel efektler
+    retrigger($('flash'), 'go', 500);
+    retrigger($('glove'), 'hit', 420);
+    retrigger($('ring'), 'go', 650); retrigger($('ring2'), 'go', 750);
+    $('stage').classList.add('hit'); $('stage').classList.remove('armed');
+    if (!REDUCED) {
+      const app = $('app');
+      app.style.setProperty('--s', (3 + p * 13).toFixed(1));
+      retrigger(app, 'shake', 480);
+    }
+    const r = $('glove').getBoundingClientRect();
+    burst(r.left + r.width / 2, r.top + r.height / 2, Math.round(18 + p * 70), tier.color, p);
+
+    // ses + titreşim
+    sfx.punch(p);
+    try { if (navigator.vibrate) navigator.vibrate([15, 8, clamp(25 + score * 0.02, 25, 140), 8, 40]); } catch {}
+
+    // durum
+    setStatus('Bekle...', 'wait');
+    $('cool').classList.add('on'); $('coolFill').style.width = '0%';
+
+    addHistory(score, tier.color, isRecord);
+    if (isRecord) celebrate(score);
   }
 
-  function vibrate(p) { try { if (navigator.vibrate) navigator.vibrate(p); } catch {} }
+  function celebrate(score) {
+    S.best = score; store.set('punch_best', String(score)); updateBest(); bump($('bestBadge'));
+    setTimeout(() => {
+      sfx.record(); confetti(150);
+      const b = $('banner'); b.classList.add('show'); setTimeout(() => b.classList.remove('show'), 2300);
+      try { if (navigator.vibrate) navigator.vibrate([40, 40, 40, 40, 120]); } catch {}
+    }, 350);
+  }
 
   function animateScore(target) {
-    const el = $('score'), from = parseInt(el.textContent, 10) || 0, dur = 260, t0 = performance.now();
+    const el = $('score'), from = S.shown, dur = 750, t0 = performance.now();
+    el.classList.add('live'); retrigger(el, 'pop', 520);
     (function step() {
-      const p = clamp((performance.now() - t0) / dur, 0, 1);
-      el.textContent = fmt(from + (target - from) * (1 - Math.pow(1 - p, 3)));
-      if (p < 1) requestAnimationFrame(step);
-      else el.textContent = fmt(target);
+      const k = clamp((performance.now() - t0) / dur, 0, 1);
+      const v = from + (target - from) * (1 - Math.pow(1 - k, 3));
+      el.textContent = fmt(v);
+      if (k < 1) requestAnimationFrame(step); else { el.textContent = fmt(target); S.shown = target; }
     })();
-    if (target > S.best) {
-      S.best = target; store.set('punch_best', String(target));
-      $('bestBadge').textContent = '• En İyi: ' + fmt(target);
-    }
   }
 
-  function addHistory(score) {
-    S.history.unshift({ score, t: new Date() });
+  function addHistory(score, color, rec) {
+    S.history.unshift({ score, color, rec, t: new Date() });
     if (S.history.length > CFG.HISTORY_MAX) S.history.pop();
     renderHistory();
   }
   function renderHistory() {
     const list = $('historyList'); list.innerHTML = '';
-    S.history.forEach(h => {
+    if (!S.history.length) {
+      const e = document.createElement('div'); e.className = 'empty'; e.textContent = 'İlk yumruğunu bekliyorum...'; list.appendChild(e); return;
+    }
+    S.history.forEach((h, i) => {
       const d = document.createElement('div');
-      d.className = 'hi' + (h.score === S.best ? ' best' : '');
+      d.className = 'hi' + (h.rec ? ' rec' : '');
+      d.style.setProperty('--c', h.color);
+      if (i > 0) d.style.animation = 'none';
       d.innerHTML = '<b>' + fmt(h.score) + '</b><small>' +
         h.t.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit', second: '2-digit' }) + '</small>';
       list.appendChild(d);
     });
+    list.scrollLeft = 0;
   }
 
   // ===== İZİN / BAŞLATMA =====
@@ -334,81 +531,79 @@ button.on{outline:2px solid var(--orange)}
     }
     return true;
   }
-
   async function keepAwake() {
     try { if ('wakeLock' in navigator) S.wakeLock = await navigator.wakeLock.request('screen'); } catch {}
   }
 
+  async function countdown() {
+    const ov = $('count'), num = $('countNum');
+    ov.classList.remove('hide');
+    for (const n of ['3', '2', '1']) {
+      num.textContent = n; num.style.animation = 'none'; void num.offsetWidth; num.style.animation = '';
+      sfx.beep(false); await sleep(850);
+    }
+    num.textContent = 'VUR!'; num.style.animation = 'none'; void num.offsetWidth; num.style.animation = '';
+    sfx.beep(true); await sleep(650);
+    ov.classList.add('hide');
+  }
+
   async function start() {
     if (S.ready) return;
+    audioInit();
     if (!window.isSecureContext) $('httpsWarn').classList.add('show');
-    if (!('DeviceMotionEvent' in window)) { setStatus('❌ Bu cihaz hareket sensörünü desteklemiyor'); return; }
+    if (!('DeviceMotionEvent' in window)) { $('start').querySelector('h2').textContent = '❌ Sensör desteklenmiyor'; return; }
 
     const btn = $('startBtn'); btn.disabled = true; btn.textContent = 'Açılıyor...';
     const ok = await requestPerm();
     if (!ok) {
-      $('modal').classList.add('show');
-      btn.disabled = false; btn.textContent = '🚀 Başlat'; setStatus('❌ İzin gerekli');
+      $('modal').classList.remove('hide');
+      btn.disabled = false; btn.textContent = '🚀 BAŞLA';
       return;
     }
 
     window.addEventListener('devicemotion', onMotion);
-    S.ready = true; S.mode = 'idle'; S.evCount = 0; S.lastHzT = performance.now();
+    S.ready = true; S.evCount = 0; S.lastHzT = performance.now();
     keepAwake();
+    $('start').classList.add('hide');
 
-    btn.textContent = '✓ Aktif'; btn.style.background = 'linear-gradient(135deg,#15803d,#166534)';
-    setBadge('🎯 Vur!'); setStatus('✅ Hazır — sertçe vur! 🥊'); $('vState').textContent = '✅';
+    await countdown();
+    S.armed = true; setReady();
 
     // 2 sn içinde hiç veri gelmezse kullanıcıyı uyar
     setTimeout(() => { if (S.hz === 0 && S.evCount === 0) $('noDataWarn').classList.add('show'); }, 2000);
-    setTimeout(() => { if (S.hz > 0) $('noDataWarn').classList.remove('show'); }, 2500);
+    setTimeout(() => { if (S.hz > 0) $('noDataWarn').classList.remove('show'); }, 2600);
   }
 
-  // ===== KALİBRASYON / TEST / RESET =====
-  function toggleCalib() {
-    if (!S.ready) { setStatus('⚠️ Önce "Başlat"a dokun'); return; }
-    if (S.calib) { S.calib = null; $('calibBtn').classList.remove('on'); setStatus('⚠️ Kalibrasyon iptal'); return; }
-    S.calib = { peaks: [] }; $('calibBtn').classList.add('on');
-    S.mode = 'idle'; setStatus('🎯 Normal şiddette ' + CFG.CALIB_PUNCHES + ' yumruk at');
+  function resetBest() {
+    if (!confirm('Rekor ve oturum verileri silinsin mi?')) return;
+    store.del('punch_best');
+    S.best = 0; S.history = []; S.count = 0; S.total = 0; S.shown = 0;
+    $('score').textContent = '0000'; $('score').classList.remove('live');
+    $('tier').classList.remove('show'); $('tier').textContent = ''; $('tierSub').textContent = '';
+    $('sCount').textContent = '0'; $('sAvg').textContent = '0'; $('sPeak').textContent = '0.0';
+    setTierColor('#60a5fa'); updateBest(); renderHistory();
   }
 
-  function test() {
-    if (!S.ready) { setStatus('⚠️ Önce "Başlat"a dokun'); return; }
-    S.mode = 'rec';
-    setStatus('🧪 Test...', true);
-    finishPunch(14 + Math.random() * 30);
-  }
-
-  function resetAll() {
-    if (!confirm('Tüm veriler silinsin mi?')) return;
-    store.del('punch_best'); store.del('punch_thr');
-    S.history = []; S.best = 0; S.thr = 16; S.calib = null;
-    $('calibBtn').classList.remove('on');
-    $('score').textContent = '0000'; $('bestBadge').textContent = ''; $('vPeak').textContent = '0.0';
-    refreshThrUI(); renderHistory(); setBadge('🔄 Sıfırlandı', '#60a5fa'); setStatus('🔄 Sıfırlandı');
-  }
+  function setMuteIcon() { $('muteBtn').textContent = muted ? '🔇' : '🔊'; }
 
   // ===== OLAYLAR =====
   $('startBtn').addEventListener('click', start);
-  $('calibBtn').addEventListener('click', toggleCalib);
-  $('testBtn').addEventListener('click', test);
-  $('resetBtn').addEventListener('click', resetAll);
-  $('grantBtn').addEventListener('click', () => { $('modal').classList.remove('show'); start(); });
-  $('denyBtn').addEventListener('click', () => $('modal').classList.remove('show'));
-  $('sens').addEventListener('input', e => {
-    S.thr = sensToThr(parseInt(e.target.value, 10));
-    store.set('punch_thr', S.thr.toFixed(1)); refreshThrUI();
+  $('grantBtn').addEventListener('click', () => { $('modal').classList.add('hide'); start(); });
+  $('denyBtn').addEventListener('click', () => $('modal').classList.add('hide'));
+  $('resetBtn').addEventListener('click', resetBest);
+  $('muteBtn').addEventListener('click', () => {
+    muted = !muted; store.set('punch_mute', muted ? '1' : '0'); setMuteIcon(); audioInit();
+    if (!muted) tone(660, 0.1, 'square', 0.1);
   });
-
   document.addEventListener('visibilitychange', () => {
-    if (document.hidden) { if (S.mode === 'rec') S.mode = 'idle'; }
+    if (document.hidden) { if (S.mode === 'rec') setReady(); }
     else if (S.ready) keepAwake();
   });
 
   // ===== BAŞLANGIÇ =====
   if (!window.isSecureContext) $('httpsWarn').classList.add('show');
-  if (S.best > 0) $('bestBadge').textContent = '• En İyi: ' + fmt(S.best);
-  refreshThrUI(); renderHistory();
+  placeTick(); updateBest(); setMuteIcon(); renderHistory();
+  requestAnimationFrame(loop);
 })();
 </script>
 </body>
