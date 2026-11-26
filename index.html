@@ -25,22 +25,22 @@ body{background:radial-gradient(ellipse at 50% 0%,#1d1d55 0%,var(--bg) 62%);colo
   55%{transform:translate(calc(var(--s)*.6px),calc(var(--s)*-.3px))}
   75%{transform:translate(calc(var(--s)*-.3px),calc(var(--s)*.2px))}}
 
-/* header */
 .top{width:100%;display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
 h1{font-size:19px;margin:0;font-weight:800;background:linear-gradient(135deg,#ff6b6b,#f59e0b,#22c55e,#60a5fa);background-size:300% 300%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:rainbow 5s linear infinite}
 @keyframes rainbow{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
 .best{font-size:11px;padding:4px 10px;border-radius:14px;border:1px solid rgba(251,191,36,.45);color:var(--gold);background:rgba(251,191,36,.1);white-space:nowrap}
-.icon-btn{width:34px;height:34px;min-width:0;padding:0;border-radius:50%;font-size:15px;display:grid;place-items:center}
+.icon-btn{width:34px;height:34px;min-width:0;padding:0;border-radius:50%;font-size:15px;display:grid;place-items:center;border:1px solid rgba(100,116,139,.5);background:rgba(70,85,110,.25)}
 
 .warn{display:none;width:100%;padding:8px 12px;border-radius:10px;margin:4px 0;font-size:12px;text-align:left;line-height:1.4}
 .warn.show{display:block}
 .warn.red{background:linear-gradient(135deg,#dc2626,#991b1b)}
 .warn.amber{background:linear-gradient(135deg,#b45309,#78350f)}
 
-/* stage */
-.stage{width:100%;padding:14px 12px 16px;border-radius:24px;background:linear-gradient(180deg,rgba(35,35,80,.75),rgba(20,20,50,.75));border:1px solid rgba(100,150,255,.25);box-shadow:0 10px 40px rgba(0,0,0,.45);position:relative;overflow:hidden;transition:border-color .4s,box-shadow .4s}
+.stage{width:100%;padding:14px 12px 14px;border-radius:24px;background:linear-gradient(180deg,rgba(35,35,80,.75),rgba(20,20,50,.75));border:1px solid rgba(100,150,255,.25);box-shadow:0 10px 40px rgba(0,0,0,.45);position:relative;overflow:hidden;transition:border-color .4s,box-shadow .4s}
 .stage.armed{border-color:rgba(34,197,94,.5);box-shadow:0 10px 40px rgba(0,0,0,.45),0 0 28px rgba(34,197,94,.18)}
 .stage.hit{border-color:var(--tier);box-shadow:0 10px 40px rgba(0,0,0,.45),0 0 44px color-mix(in srgb,var(--tier) 55%,transparent)}
+.stage.nope{animation:nope .5s ease;border-color:var(--red)}
+@keyframes nope{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-9px)}40%,80%{transform:translateX(9px)}}
 .gauge{position:relative;width:100%;max-width:300px;margin:0 auto;aspect-ratio:200/118}
 .gauge svg{width:100%;height:100%;display:block;overflow:visible}
 .g-track{fill:none;stroke:rgba(255,255,255,.09);stroke-width:13;stroke-linecap:round}
@@ -48,7 +48,6 @@ h1{font-size:19px;margin:0;font-weight:800;background:linear-gradient(135deg,#ff
 .g-tick{stroke:#fff;stroke-width:2;opacity:.8}
 .g-read{fill:#fff;font-size:15px;font-weight:800;text-anchor:middle;font-variant-numeric:tabular-nums}
 .g-unit{fill:rgba(255,255,255,.55);font-size:7px;text-anchor:middle;letter-spacing:1.5px}
-.g-label{fill:rgba(255,255,255,.45);font-size:6px;text-anchor:middle}
 .glove{position:absolute;left:50%;bottom:-2px;width:34%;transform:translateX(-50%);transform-origin:50% 100%}
 .glove svg{filter:drop-shadow(0 6px 10px rgba(0,0,0,.5))}
 .stage.armed .glove{animation:float 1.6s ease-in-out infinite}
@@ -57,10 +56,9 @@ h1{font-size:19px;margin:0;font-weight:800;background:linear-gradient(135deg,#ff
 @keyframes gloveHit{0%{transform:translateX(-50%) scale(1)}25%{transform:translateX(-50%) translateY(-20px) scale(1.35) rotate(-8deg)}60%{transform:translateX(-50%) translateY(2px) scale(.94) rotate(3deg)}100%{transform:translateX(-50%) scale(1)}}
 .ring{position:absolute;left:50%;bottom:30px;width:90px;height:90px;border-radius:50%;border:4px solid var(--tier);opacity:0;pointer-events:none;transform:translate(-50%,50%) scale(.3)}
 .ring.go{animation:ring .6s ease-out}
-.ring.go.r2{animation-delay:.12s}
 @keyframes ring{0%{opacity:.9;transform:translate(-50%,50%) scale(.3)}100%{opacity:0;transform:translate(-50%,50%) scale(3.6)}}
 
-.score{font-family:'Arial Black',Impact,'Segoe UI',sans-serif;font-size:68px;line-height:1;margin:10px 0 0;font-weight:900;letter-spacing:2px;font-variant-numeric:tabular-nums;color:#fff;text-shadow:0 0 22px var(--tier),0 0 2px #fff;opacity:.55;transition:opacity .3s}
+.score{font-family:'Arial Black',Impact,'Segoe UI',sans-serif;font-size:66px;line-height:1;margin:10px 0 0;font-weight:900;letter-spacing:2px;font-variant-numeric:tabular-nums;color:#fff;text-shadow:0 0 22px var(--tier),0 0 2px #fff;opacity:.55;transition:opacity .3s}
 .score.live{opacity:1}
 .score.pop{animation:scorePop .5s cubic-bezier(.2,1.8,.4,1)}
 @keyframes scorePop{0%{transform:scale(.8)}45%{transform:scale(1.22)}100%{transform:scale(1)}}
@@ -68,23 +66,30 @@ h1{font-size:19px;margin:0;font-weight:800;background:linear-gradient(135deg,#ff
 .tier.show{animation:tierIn 1.9s ease both}
 @keyframes tierIn{0%{opacity:0;transform:scale(.4) translateY(10px)}12%{opacity:1;transform:scale(1.25)}22%{transform:scale(1)}80%{opacity:1}100%{opacity:.55;transform:scale(1)}}
 .tier-sub{font-size:11px;opacity:.65;min-height:15px;margin-top:2px}
+.metrics{display:flex;gap:6px;justify-content:center;min-height:22px;margin-top:6px;flex-wrap:wrap}
+.chip{font-size:10px;padding:3px 9px;border-radius:12px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);animation:chipIn .4s ease both}
+.wave{width:100%;max-width:240px;height:40px;margin:6px auto 0;display:block;opacity:0;transition:opacity .3s}
+.wave.on{opacity:1}
+.w-thr{stroke:rgba(255,255,255,.35);stroke-width:1;stroke-dasharray:3 3}
+.w-line{stroke-dasharray:100;stroke-dashoffset:100;animation:draw .55s ease-out forwards;filter:drop-shadow(0 0 4px var(--tier))}
+@keyframes draw{to{stroke-dashoffset:0}}
 
-.status{margin:10px auto 0;display:inline-flex;align-items:center;gap:8px;padding:7px 16px;border-radius:22px;background:rgba(45,45,90,.65);border:1px solid rgba(100,150,255,.25);font-size:13px;font-weight:600;min-height:32px}
+.status{margin:8px auto 0;display:inline-flex;align-items:center;gap:8px;padding:7px 16px;border-radius:22px;background:rgba(45,45,90,.65);border:1px solid rgba(100,150,255,.25);font-size:13px;font-weight:600;min-height:32px;max-width:100%}
 .dot{width:9px;height:9px;border-radius:50%;background:#555;flex:0 0 auto}
 .dot.ready{background:var(--green);box-shadow:0 0 10px var(--green);animation:pulse 1.2s infinite}
 .dot.punch{background:var(--red);box-shadow:0 0 10px var(--red);animation:pulse .3s infinite}
 .dot.wait{background:var(--orange);box-shadow:0 0 8px var(--orange)}
+.dot.bad{background:var(--red)}
 @keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.5);opacity:.6}}
 .cool{height:4px;width:60%;margin:10px auto 0;background:rgba(255,255,255,.08);border-radius:2px;overflow:hidden;opacity:0;transition:opacity .2s}
 .cool.on{opacity:1}
 .cool i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--orange),var(--green))}
 
-/* stats / history */
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%;margin:12px 0}
 .stat{background:rgba(35,35,75,.6);padding:9px 4px;border-radius:14px;border:1px solid rgba(100,150,255,.18)}
 .stat b{font-size:17px;color:var(--blue);display:block;font-variant-numeric:tabular-nums}
 .stat span{font-size:9px;opacity:.6;text-transform:uppercase;letter-spacing:1px}
-.stat b.bump{animation:bump .35s ease}
+.bump{animation:bump .35s ease}
 @keyframes bump{50%{transform:scale(1.25);color:#fff}}
 .history{width:100%}
 .history h3{font-size:11px;opacity:.65;margin:0 0 7px;text-transform:uppercase;letter-spacing:1.5px;text-align:left}
@@ -96,33 +101,36 @@ h1{font-size:19px;margin:0;font-weight:800;background:linear-gradient(135deg,#ff
 .hi b{font-size:16px;color:var(--c,var(--blue));display:block;font-variant-numeric:tabular-nums}
 .hi small{font-size:8px;opacity:.55}
 .hi.rec{box-shadow:0 0 12px rgba(251,191,36,.5)}
-.foot{margin-top:14px;font-size:10px;opacity:.5;display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap}
-.link{background:none;border:none;color:#fff;text-decoration:underline;font-size:10px;opacity:.8;padding:4px;min-width:0;cursor:pointer}
+.foot{margin-top:14px;font-size:10px;opacity:.6;display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap}
+.link{background:none;border:none;color:#fff;text-decoration:underline;font-size:10px;opacity:.85;padding:4px;min-width:0;cursor:pointer}
+.diag{display:none;width:100%;margin-top:8px;padding:10px 12px;border-radius:12px;background:rgba(10,10,30,.7);border:1px solid rgba(100,150,255,.25);font-family:ui-monospace,Menlo,monospace;font-size:10px;text-align:left;line-height:1.6;-webkit-user-select:text;user-select:text}
+.diag.show{display:block}
+.diag div{display:flex;justify-content:space-between;gap:10px}
+.diag span:first-child{opacity:.6}
 
 button{font:inherit;color:#fff;cursor:pointer}
-.icon-btn{border:1px solid rgba(100,116,139,.5);background:rgba(70,85,110,.25)}
 .big{padding:16px 40px;border:none;border-radius:16px;font-size:18px;font-weight:800;letter-spacing:1px;background:linear-gradient(135deg,var(--green),#15803d);box-shadow:0 6px 26px rgba(34,197,94,.5);animation:breathe 1.8s ease-in-out infinite}
 .big:disabled{opacity:.6;animation:none}
 .big:active{transform:scale(.96)}
 @keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
 .ghost{padding:10px 18px;border-radius:12px;border:1px solid rgba(100,116,139,.5);background:rgba(70,85,110,.25);font-weight:600}
 
-/* overlays */
 .overlay{position:fixed;inset:0;z-index:80;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;background:radial-gradient(ellipse at 50% 30%,#22226a 0%,#07071a 70%);transition:opacity .5s,visibility .5s}
 .overlay.hide{opacity:0;visibility:hidden;pointer-events:none}
 .overlay h2{margin:0;font-size:30px;font-weight:900;background:linear-gradient(135deg,#ff6b6b,#f59e0b,#22c55e,#60a5fa);background-size:300% 300%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:rainbow 4s linear infinite}
 .overlay .hero{width:110px;animation:float2 2s ease-in-out infinite;filter:drop-shadow(0 10px 18px rgba(239,68,68,.45))}
 @keyframes float2{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-10px) rotate(4deg)}}
 .how{list-style:none;padding:0;margin:0;font-size:13px;line-height:1.7;opacity:.85;text-align:left}
-#count{z-index:90;background:rgba(7,7,26,.82);font-size:120px;font-weight:900;font-family:'Arial Black',Impact,sans-serif;color:var(--gold);text-shadow:0 0 40px var(--gold)}
-#count span{display:block;animation:cnt .8s ease-out both}
+#count{z-index:90;background:rgba(7,7,26,.88)}
+#countNum{display:block;font-size:110px;font-weight:900;font-family:'Arial Black',Impact,sans-serif;color:var(--gold);text-shadow:0 0 40px var(--gold);animation:cnt .85s ease-out both}
 @keyframes cnt{0%{opacity:0;transform:scale(2.4)}25%{opacity:1;transform:scale(1)}85%{opacity:1}100%{opacity:0;transform:scale(.8)}}
+.cap{font-size:14px;opacity:.85;text-align:center;line-height:1.5;max-width:300px;min-height:42px}
 #banner{position:fixed;top:-80px;left:50%;transform:translateX(-50%);z-index:95;padding:12px 26px;border-radius:30px;font-weight:900;font-size:18px;letter-spacing:2px;color:#2a1a00;background:linear-gradient(135deg,#fde68a,#fbbf24,#f59e0b);box-shadow:0 8px 30px rgba(251,191,36,.6);white-space:nowrap;transition:top .5s cubic-bezier(.2,1.5,.4,1)}
 #banner.show{top:16px}
 .modal-content{background:linear-gradient(145deg,#1e1e45,#2a2a5a);padding:22px;border-radius:18px;max-width:320px;text-align:center;border:1px solid rgba(100,150,255,.35)}
 .modal-content h3{margin:0 0 10px}.modal-content p{opacity:.85;font-size:13px;margin:0 0 14px;line-height:1.45}
 
-@media (max-height:700px){.score{font-size:54px}.gauge{max-width:250px}}
+@media (max-height:700px){.score{font-size:52px}.gauge{max-width:240px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
 </style>
 </head>
@@ -141,7 +149,7 @@ button{font:inherit;color:#fff;cursor:pointer}
   </div>
 
   <div class="warn red" id="httpsWarn">⚠️ Sensörler için <b>HTTPS</b> gerekir. Dosyayı doğrudan açmak yerine HTTPS bir adrese yükle (GitHub Pages, Netlify vb.).</div>
-  <div class="warn amber" id="noDataWarn">⚠️ Sensörden veri gelmiyor. Chrome'da: Site ayarları → <b>Hareket sensörleri</b> → İzin ver. iPhone'da: Ayarlar → Safari → Hareket ve Yönelim Erişimi açık olmalı.</div>
+  <div class="warn amber" id="warnBox"></div>
 
   <div class="stage" id="stage">
     <div class="gauge">
@@ -157,7 +165,7 @@ button{font:inherit;color:#fff;cursor:pointer}
         <text class="g-read" x="100" y="58" id="gRead">0.0</text>
         <text class="g-unit" x="100" y="68">GÜÇ · m/s²</text>
       </svg>
-      <div class="ring" id="ring"></div><div class="ring r2" id="ring2"></div>
+      <div class="ring" id="ring"></div><div class="ring" id="ring2"></div>
       <div class="glove" id="glove">
         <svg viewBox="0 0 100 120" xmlns="http://www.w3.org/2000/svg">
           <defs><linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -174,6 +182,8 @@ button{font:inherit;color:#fff;cursor:pointer}
     <div class="score" id="score">0000</div>
     <div class="tier" id="tier"></div>
     <div class="tier-sub" id="tierSub"></div>
+    <div class="metrics" id="metrics"></div>
+    <svg class="wave" id="wave" viewBox="0 0 160 40" preserveAspectRatio="none"></svg>
     <div class="status"><span class="dot" id="dot"></span><span id="statusText">Hazırlanıyor...</span></div>
     <div class="cool" id="cool"><i id="coolFill"></i></div>
   </div>
@@ -181,7 +191,7 @@ button{font:inherit;color:#fff;cursor:pointer}
   <div class="stats">
     <div class="stat"><b id="sCount">0</b><span>Vuruş</span></div>
     <div class="stat"><b id="sAvg">0</b><span>Ortalama</span></div>
-    <div class="stat"><b id="sPeak">0.0</b><span>Son güç</span></div>
+    <div class="stat"><b id="sPeak">0.0</b><span>Tepe ivme</span></div>
   </div>
 
   <div class="history">
@@ -190,12 +200,12 @@ button{font:inherit;color:#fff;cursor:pointer}
   </div>
 
   <div class="foot">
-    <span id="sensInfo">📡 sensör bekleniyor</span>
+    <button type="button" class="link" id="sensInfo">📡 sensör bekleniyor</button>
     <button type="button" class="link" id="resetBtn">Rekoru sıfırla</button>
   </div>
+  <div class="diag" id="diag"></div>
 </div>
 
-<!-- Açılış ekranı -->
 <div class="overlay" id="start">
   <svg class="hero" viewBox="0 0 100 120" xmlns="http://www.w3.org/2000/svg">
     <rect x="35" y="95" width="30" height="20" rx="4" fill="#374151"/>
@@ -206,13 +216,13 @@ button{font:inherit;color:#fff;cursor:pointer}
   <h2>PUNCH MACHINE</h2>
   <ul class="how">
     <li>📱 Telefonu sıkıca tut</li>
-    <li>⏱️ 3 saniyelik geri sayımı bekle</li>
+    <li>🔍 Geri sayımda sabit dur, cihazın otomatik tanınır</li>
     <li>👊 Tek seferde, olabildiğince sert vur</li>
   </ul>
   <button type="button" class="big" id="startBtn">🚀 BAŞLA</button>
 </div>
 
-<div class="overlay hide" id="count"><span id="countNum">3</span></div>
+<div class="overlay hide" id="count"><span id="countNum">3</span><div class="cap" id="countCap"></div></div>
 
 <div class="overlay hide" id="modal">
   <div class="modal-content">
@@ -232,19 +242,27 @@ button{font:inherit;color:#fff;cursor:pointer}
 
   // ===== AYARLAR =====
   const CFG = {
-    THRESHOLD: 15,       // SABİT vuruş eşiği (m/s²): herkes için aynı, ayarlanamaz
-    METER_MAX: 60,       // güç göstergesinin ölçeği (m/s²)
-    WINDOW_MS: 180,      // eşik aşıldıktan sonra tepe arama süresi
-    COOLDOWN_MS: 1500,   // sonucu göster + geri çekme sarsıntısını yoksay
+    THRESHOLD: 15,       // temel vuruş eşiği (m/s²); gürültülü cihazlarda otomatik yükselir
+    METER_MAX: 60,       // güç göstergesinin ölçeği
+    SENSOR_CAP: 78,      // ~8g: iPhone (16g) ve Android (8g) arasındaki ölçüm aralığı farkını eşitler
+    PEAK_CAP: 70,        // skorda tepe ivmenin üst sınırı
+    SMOOTH_MS: 25,       // zaman bazlı yumuşatma (örnekleme hızından bağımsız)
+    GRAVITY_TAU_MS: 900, // türetilmiş doğrusal ivme için yerçekimi süzgeci
+    PRE_MS: 100,         // tetiklemeden önceki geçmişi de enerjiye kat
+    WINDOW_MS: 220,      // eşik aşıldıktan sonra ölçüm süresi
+    IMP_FLOOR: 2,        // enerji hesabında yok sayılan taban (m/s²)
+    IMP_K: 8,            // enerji (m/s) -> ivme eşdeğeri katsayısı
+    MIN_IMPULSE: 0.7,    // bunun altı: dokunma/sarsıntı, yumruk değil
+    COOLDOWN_MS: 1500,
     SCORE_CAP: 9999,
     HISTORY_MAX: 12
   };
   const TIERS = [
-    { max: 600,      name: 'HAFİF',    emoji: '👍', color: '#60a5fa' },
-    { max: 1200,     name: 'İYİ',      emoji: '🔥', color: '#22c55e' },
-    { max: 2200,     name: 'SERT',     emoji: '💥', color: '#f59e0b' },
-    { max: 3500,     name: 'ÇOK SERT', emoji: '⚡', color: '#ef4444' },
-    { max: Infinity, name: 'EFSANE',   emoji: '🏆', color: '#fbbf24' }
+    { max: 600,      name: 'HAFİF',    emoji: '👍', color: '#60a5fa', hap: [20] },
+    { max: 1200,     name: 'İYİ',      emoji: '🔥', color: '#22c55e', hap: [20, 10, 35] },
+    { max: 2200,     name: 'SERT',     emoji: '💥', color: '#f59e0b', hap: [25, 10, 60, 10, 40] },
+    { max: 3500,     name: 'ÇOK SERT', emoji: '⚡', color: '#ef4444', hap: [30, 10, 80, 10, 60, 10, 40] },
+    { max: Infinity, name: 'EFSANE',   emoji: '🏆', color: '#fbbf24', hap: [40, 15, 110, 15, 80, 15, 60, 20, 140] }
   ];
   const REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -254,30 +272,43 @@ button{font:inherit;color:#fff;cursor:pointer}
     del(k) { try { localStorage.removeItem(k); } catch {} }
   };
 
+  // Cihaz profili: geri sayım sırasında otomatik ölçülür
+  const D = { platform: 'Cihaz', hz: 0, G: 0, unitScale: 1, source: 'native', switched: false,
+              noise: 0, thr: CFG.THRESHOLD, quality: '—' };
+
   const S = {
     ready: false, armed: false, mode: 'idle', coolStart: 0, coolUntil: 0,
-    lin: 0, peak: 0, winStart: 0, g: null,
-    evCount: 0, hz: 0, lastHzT: performance.now(), lastInfo: 0,
+    lin: 0, m1: 0, m2: 0, lastT: 0, g: null, natZero: 0, buf: [], prof: null,
+    peak: 0, imp: 0, wave: [], winStart: 0,
+    evCount: 0, hz: 0, lastHzT: performance.now(),
     best: parseInt(store.get('punch_best', '0'), 10) || 0,
-    history: [], count: 0, total: 0,
+    history: [], count: 0, total: 0, last: null,
     gv: 0, hold: 0, holdUntil: 0, shown: 0, wakeLock: null
   };
 
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const rand = (a, b) => a + Math.random() * (b - a);
   const mag3 = (x, y, z) => Math.sqrt(x * x + y * y + z * z);
+  const med3 = (a, b, c) => a + b + c - Math.min(a, b, c) - Math.max(a, b, c);
   const fmt = v => Math.floor(clamp(v, 0, CFG.SCORE_CAP)).toString().padStart(4, '0');
   const sleep = ms => new Promise(r => setTimeout(r, ms));
-  const tierOf = s => TIERS.find(t => s < t.max);
-  const calcScore = peak => clamp(Math.round(Math.pow(peak, 1.6) * 6), 50, CFG.SCORE_CAP);
+  const tierIdx = s => TIERS.findIndex(t => s < t.max);
+  const calcScore = power => clamp(Math.round(Math.pow(power, 1.6) * 6), 50, CFG.SCORE_CAP);
+  const sorted = a => [...a].sort((x, y) => x - y);
+  const pct = (a, p) => a.length ? sorted(a)[Math.min(a.length - 1, Math.floor(a.length * p))] : 0;
 
-  // ===== SES (WebAudio ile üretilir, dosya gerekmez) =====
+  function detectPlatform() {
+    const ua = navigator.userAgent || '';
+    if (/iPhone|iPod/.test(ua)) return 'iPhone';
+    if (/iPad/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) return 'iPad';
+    if (/Android/.test(ua)) return 'Android';
+    return 'Cihaz';
+  }
+
+  // ===== SES =====
   let AC = null, muted = store.get('punch_mute', '0') === '1';
   function audioInit() {
-    try {
-      AC = AC || new (window.AudioContext || window.webkitAudioContext)();
-      if (AC.state === 'suspended') AC.resume();
-    } catch {}
+    try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === 'suspended') AC.resume(); } catch {}
   }
   function tone(freq, dur, type, vol, slideTo, delay) {
     if (!AC || muted) return;
@@ -291,24 +322,30 @@ button{font:inherit;color:#fff;cursor:pointer}
     o.connect(g); g.connect(AC.destination);
     o.start(t0); o.stop(t0 + dur + 0.02);
   }
-  function noise(dur, vol) {
+  function noise(dur, vol, delay) {
     if (!AC || muted) return;
     const len = Math.floor(AC.sampleRate * dur), buf = AC.createBuffer(1, len, AC.sampleRate), d = buf.getChannelData(0);
     for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len);
     const src = AC.createBufferSource(), g = AC.createGain();
-    src.buffer = buf; g.gain.value = vol; src.connect(g); g.connect(AC.destination); src.start();
+    src.buffer = buf; g.gain.value = vol; src.connect(g); g.connect(AC.destination); src.start(AC.currentTime + (delay || 0));
   }
   const sfx = {
     beep: hi => tone(hi ? 988 : 440, hi ? 0.35 : 0.12, 'square', 0.1),
-    punch: p => {
+    ok: () => { tone(660, 0.09, 'triangle', 0.12); tone(990, 0.12, 'triangle', 0.12, null, 0.09); },
+    tick: k => tone(480 + k * 700, 0.03, 'square', 0.035),
+    nope: () => { tone(150, 0.22, 'sawtooth', 0.13, 70); tone(110, 0.25, 'sawtooth', 0.13, 55, 0.13); },
+    punch: (p, ti) => {
       tone(170 + p * 50, 0.3, 'sine', 0.55, 38);
       noise(0.14, 0.2 + p * 0.35);
       if (p > 0.45) tone(1000, 0.09, 'square', 0.07, 260);
+      if (ti >= 2) tone(95, 0.35, 'sine', 0.5, 30, 0.07);
+      if (ti >= 3) noise(0.3, 0.3, 0.05);
+      if (ti >= 4) [392, 523, 659].forEach(f => tone(f, 0.45, 'sawtooth', 0.05, null, 0.12));
     },
     record: () => [523, 659, 784, 1047, 1319].forEach((f, i) => tone(f, 0.22, 'triangle', 0.18, null, i * 0.09))
   };
 
-  // ===== PARÇACIKLAR (canvas) =====
+  // ===== PARÇACIKLAR =====
   const cv = $('fx'), ctx = cv.getContext('2d');
   let parts = [];
   function resizeCanvas() {
@@ -322,76 +359,79 @@ button{font:inherit;color:#fff;cursor:pointer}
     if (REDUCED) n = Math.min(n, 8);
     for (let i = 0; i < n; i++) {
       const a = rand(0, Math.PI * 2), sp = rand(2, 5 + power * 9);
-      parts.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 2, life: 0, max: rand(28, 60),
-                   size: rand(2, 5), color, g: 0.16, kind: 'spark' });
+      parts.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 2, life: 0, max: rand(28, 60), size: rand(2, 5), color, g: 0.16, kind: 'spark' });
     }
   }
   function confetti(n) {
     if (REDUCED) return;
     const cols = ['#fbbf24', '#ef4444', '#22c55e', '#60a5fa', '#f472b6', '#fff'];
     for (let i = 0; i < n; i++) {
-      parts.push({ x: rand(0, innerWidth), y: rand(-60, -10), vx: rand(-1.2, 1.2), vy: rand(1.5, 4), life: 0,
-                   max: rand(110, 190), size: rand(5, 9), color: cols[i % cols.length], g: 0.045,
-                   rot: rand(0, 6.28), vr: rand(-0.25, 0.25), kind: 'conf' });
+      parts.push({ x: rand(0, innerWidth), y: rand(-60, -10), vx: rand(-1.2, 1.2), vy: rand(1.5, 4), life: 0, max: rand(110, 190),
+                   size: rand(5, 9), color: cols[i % cols.length], g: 0.045, rot: rand(0, 6.28), vr: rand(-0.25, 0.25), kind: 'conf' });
     }
   }
   function drawParts() {
+    if (!parts.length) { if (cv._dirty) { ctx.clearRect(0, 0, innerWidth, innerHeight); cv._dirty = false; } return; }
+    cv._dirty = true;
     ctx.clearRect(0, 0, innerWidth, innerHeight);
     for (let i = parts.length - 1; i >= 0; i--) {
       const p = parts[i];
-      p.life++;
-      if (p.life >= p.max) { parts.splice(i, 1); continue; }
+      if (++p.life >= p.max) { parts.splice(i, 1); continue; }
       p.vy += p.g; p.x += p.vx; p.y += p.vy;
       if (p.kind === 'conf') { p.vx *= 0.99; p.rot += p.vr; }
       ctx.globalAlpha = 1 - p.life / p.max;
       ctx.fillStyle = p.color;
-      if (p.kind === 'conf') {
-        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
-        ctx.fillRect(-p.size / 2, -p.size / 4, p.size, p.size / 2); ctx.restore();
-      } else {
-        ctx.beginPath(); ctx.arc(p.x, p.y, p.size * (1 - p.life / p.max * 0.5), 0, 6.283); ctx.fill();
-      }
+      if (p.kind === 'conf') { ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.fillRect(-p.size / 2, -p.size / 4, p.size, p.size / 2); ctx.restore(); }
+      else { ctx.beginPath(); ctx.arc(p.x, p.y, p.size * (1 - p.life / p.max * 0.5), 0, 6.283); ctx.fill(); }
     }
     ctx.globalAlpha = 1;
   }
 
-  // ===== ARAYÜZ YARDIMCILARI =====
+  // ===== ARAYÜZ =====
   function setStatus(txt, kind) { $('statusText').textContent = txt; $('dot').className = 'dot ' + (kind || 'ready'); }
-  function retrigger(el, cls, ms) {
-    el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls);
-    if (ms) setTimeout(() => el.classList.remove(cls), ms);
-  }
+  function retrigger(el, cls, ms) { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); if (ms) setTimeout(() => el.classList.remove(cls), ms); }
   function setTierColor(c) { document.documentElement.style.setProperty('--tier', c); }
+  function vib(p) { try { if (navigator.vibrate) navigator.vibrate(p); } catch {} }
+  function showWarn(html) { const w = $('warnBox'); w.innerHTML = html; w.classList.toggle('show', !!html); }
+  function updateBest() { $('bestBadge').textContent = '🏆 ' + fmt(S.best); }
+  function bump(el) { retrigger(el, 'bump', 400); }
   function setReady() {
     S.mode = 'idle';
-    $('stage').classList.remove('hit'); $('stage').classList.add('armed');
+    $('stage').classList.remove('hit', 'nope'); $('stage').classList.add('armed');
     $('cool').classList.remove('on');
     setStatus('Hazır — vur! 🥊', 'ready');
   }
-  function updateBest() { $('bestBadge').textContent = '🏆 ' + fmt(S.best); }
-  function bump(el) { retrigger(el, 'bump', 400); }
-
   function placeTick() {
-    const f = CFG.THRESHOLD / CFG.METER_MAX, th = Math.PI * (1 - f);
-    const x1 = 100 + 72 * Math.cos(th), y1 = 100 - 72 * Math.sin(th);
-    const x2 = 100 + 90 * Math.cos(th), y2 = 100 - 90 * Math.sin(th);
+    const th = Math.PI * (1 - D.thr / CFG.METER_MAX);
     const t = $('gTick');
-    t.setAttribute('x1', x1); t.setAttribute('y1', y1); t.setAttribute('x2', x2); t.setAttribute('y2', y2);
+    t.setAttribute('x1', 100 + 72 * Math.cos(th)); t.setAttribute('y1', 100 - 72 * Math.sin(th));
+    t.setAttribute('x2', 100 + 90 * Math.cos(th)); t.setAttribute('y2', 100 - 90 * Math.sin(th));
   }
 
-  // ===== ANA DÖNGÜ (çizim) =====
+  function renderDiag() {
+    const rows = [
+      ['Cihaz', D.platform],
+      ['Örnekleme', D.hz + ' Hz'],
+      ['Yerçekimi ölçümü', D.G ? D.G.toFixed(2) : '—'],
+      ['Birim ölçeği', '×' + D.unitScale.toFixed(2)],
+      ['İvme kaynağı', (D.source === 'native' ? 'doğrudan' : 'türetilmiş') + (D.switched ? ' (otomatik geçiş)' : '')],
+      ['Gürültü', D.noise.toFixed(2) + ' m/s²'],
+      ['Eşik', D.thr.toFixed(1) + ' m/s²'],
+      ['Kalite', D.quality]
+    ];
+    if (S.last) rows.push(['Son tepe / enerji', S.last.peak.toFixed(1) + ' / ' + S.last.imp.toFixed(2)], ['Son güç → skor', S.last.power.toFixed(1) + ' → ' + S.last.score]);
+    const box = $('diag'); box.innerHTML = '';
+    rows.forEach(r => { const d = document.createElement('div'); const a = document.createElement('span'), b = document.createElement('span'); a.textContent = r[0]; b.textContent = r[1]; d.append(a, b); box.appendChild(d); });
+  }
+
+  // ===== ANA DÖNGÜ =====
   function loop() {
     const now = performance.now();
-    const holding = now < S.holdUntil;
-    const target = holding ? S.hold : clamp(S.lin / CFG.METER_MAX, 0, 1);
+    const target = now < S.holdUntil ? S.hold : clamp(S.lin / CFG.METER_MAX, 0, 1);
     S.gv += (target - S.gv) * (target > S.gv ? 0.55 : 0.07);
     $('gFill').setAttribute('stroke-dashoffset', (100 * (1 - S.gv)).toFixed(2));
     $('gRead').textContent = (S.gv * CFG.METER_MAX).toFixed(1);
-
-    if (S.mode === 'cool') {
-      const p = clamp((now - S.coolStart) / (S.coolUntil - S.coolStart), 0, 1);
-      $('coolFill').style.width = (p * 100) + '%';
-    }
+    if (S.mode === 'cool') $('coolFill').style.width = (clamp((now - S.coolStart) / (S.coolUntil - S.coolStart), 0, 1) * 100) + '%';
     drawParts();
     requestAnimationFrame(loop);
   }
@@ -400,85 +440,151 @@ button{font:inherit;color:#fff;cursor:pointer}
   function onMotion(e) {
     if (!S.ready) return;
     const t = performance.now();
+    const dtRaw = t - S.lastT; S.lastT = t;
+    const dt = clamp(dtRaw, 2, 60);
     S.evCount++;
 
-    // Yerçekimsiz ivme varsa onu kullan, yoksa yerçekimini filtreleyerek çıkar
-    let ax, ay, az;
-    const a = e.acceleration;
-    if (a && a.x != null && a.y != null && a.z != null) { ax = a.x; ay = a.y; az = a.z; }
-    else {
-      const g = e.accelerationIncludingGravity;
-      if (!g || g.x == null) return;
-      if (!S.g) S.g = { x: g.x, y: g.y, z: g.z };
-      S.g.x += 0.1 * (g.x - S.g.x); S.g.y += 0.1 * (g.y - S.g.y); S.g.z += 0.1 * (g.z - S.g.z);
-      ax = g.x - S.g.x; ay = g.y - S.g.y; az = g.z - S.g.z;
+    const a = e.acceleration, ag = e.accelerationIncludingGravity;
+    const haveNat = !!(a && a.x != null && a.y != null && a.z != null);
+    const haveG = !!(ag && ag.x != null && ag.y != null && ag.z != null);
+    if (!haveNat && !haveG) return;
+    const sc = D.unitScale;
+
+    // Türetilmiş doğrusal ivme: yavaş (zaman bazlı) yerçekimi süzgeci, yumruğu bastırmaz
+    let der = null, gm = 0;
+    if (haveG) {
+      const gx = ag.x * sc, gy = ag.y * sc, gz = ag.z * sc;
+      gm = mag3(ag.x, ag.y, ag.z);
+      if (!S.g) S.g = { x: gx, y: gy, z: gz };
+      else { const al = 1 - Math.exp(-dt / CFG.GRAVITY_TAU_MS); S.g.x += al * (gx - S.g.x); S.g.y += al * (gy - S.g.y); S.g.z += al * (gz - S.g.z); }
+      der = mag3(gx - S.g.x, gy - S.g.y, gz - S.g.z);
     }
-    S.lin = S.lin * 0.3 + mag3(ax, ay, az) * 0.7;
+    const nat = haveNat ? mag3(a.x * sc, a.y * sc, a.z * sc) : null;
+
+    // Profil toplama (geri sayım sırasında)
+    if (S.prof) {
+      if (dtRaw > 0 && dtRaw < 200) S.prof.dts.push(dtRaw);
+      if (haveG) S.prof.gm.push(gm);
+      if (haveNat) S.prof.nat.push(mag3(a.x, a.y, a.z));
+      if (der != null) S.prof.der.push(mag3(ag.x - (S.g.x / sc), ag.y - (S.g.y / sc), ag.z - (S.g.z / sc)));
+    }
+
+    // Doğrudan ivme sürekli tam sıfırsa (bozuk sensör verisi) türetilmişe geç
+    if (!S.prof && D.source === 'native' && nat != null && der != null) {
+      if (nat < 0.002 && der > 3) S.natZero++; else S.natZero = 0;
+      if (S.natZero > 15) { D.source = 'derived'; D.switched = true; renderDiag(); }
+    }
+
+    let raw = (D.source === 'native' && nat != null) ? nat : (der != null ? der : nat);
+    raw = Math.min(raw, CFG.SENSOR_CAP);
+
+    // Tek örneklik parazit (glitch) temizliği + zaman bazlı yumuşatma
+    const m = med3(S.m2, S.m1, raw); S.m2 = S.m1; S.m1 = raw;
+    S.lin += (1 - Math.exp(-dt / CFG.SMOOTH_MS)) * (m - S.lin);
+
+    S.buf.push({ t, v: S.lin, dt });
+    while (S.buf.length && t - S.buf[0].t > CFG.PRE_MS * 1.5) S.buf.shift();
 
     if (t - S.lastHzT >= 1000) {
       S.hz = S.evCount; S.evCount = 0; S.lastHzT = t;
-      $('sensInfo').textContent = '📡 ' + S.hz + ' Hz · eşik ' + CFG.THRESHOLD + ' m/s²';
+      $('sensInfo').textContent = '📡 ' + D.platform + ' · ' + S.hz + ' Hz · eşik ' + D.thr.toFixed(0) + ' · detay';
     }
     if (!S.armed) return;
 
     if (S.mode === 'cool' && t >= S.coolUntil) setReady();
-    if (S.mode === 'idle' && S.lin >= CFG.THRESHOLD) {
-      S.mode = 'rec'; S.peak = S.lin; S.winStart = t;
+
+    if (S.mode === 'idle' && S.lin >= D.thr) {
+      S.mode = 'rec'; S.peak = S.lin; S.winStart = t; S.imp = 0; S.wave = [];
+      for (const b of S.buf) {
+        if (t - b.t <= CFG.PRE_MS) { S.imp += Math.max(b.v - CFG.IMP_FLOOR, 0) * b.dt / 1000; S.wave.push({ t: b.t - t, v: b.v }); }
+      }
       setStatus('💥 Vuruş!', 'punch');
-    }
-    if (S.mode === 'rec') {
+    } else if (S.mode === 'rec') {
       if (S.lin > S.peak) S.peak = S.lin;
-      if (t - S.winStart >= CFG.WINDOW_MS) finishPunch(S.peak);
+      S.imp += Math.max(S.lin - CFG.IMP_FLOOR, 0) * dt / 1000;
+      S.wave.push({ t: t - S.winStart, v: S.lin });
+      if (t - S.winStart >= CFG.WINDOW_MS) finishPunch();
     }
   }
 
   // ===== VURUŞ SONUCU =====
-  function finishPunch(peak) {
-    const now = performance.now();
-    S.mode = 'cool'; S.coolStart = now; S.coolUntil = now + CFG.COOLDOWN_MS;
-    const p = clamp(peak / CFG.METER_MAX, 0, 1);
-    S.hold = p; S.holdUntil = now + CFG.COOLDOWN_MS + 500;
+  function drawWave(wave, color) {
+    const svg = $('wave'), W = 160, H = 40;
+    if (wave.length < 2) { svg.classList.remove('on'); return; }
+    const t0 = wave[0].t, span = Math.max(wave[wave.length - 1].t - t0, 1);
+    const y = v => (H - 2 - clamp(v / CFG.METER_MAX, 0, 1) * (H - 4)).toFixed(1);
+    const pts = wave.map(w => ((w.t - t0) / span * W).toFixed(1) + ',' + y(w.v)).join(' ');
+    svg.innerHTML = '<line x1="0" x2="' + W + '" y1="' + y(D.thr) + '" y2="' + y(D.thr) + '" class="w-thr"/>' +
+                    '<polyline points="' + pts + '" fill="none" stroke="' + color + '" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" pathLength="100" class="w-line"/>';
+    svg.classList.add('on');
+  }
+  function setMetrics(items) {
+    const box = $('metrics'); box.innerHTML = '';
+    items.forEach((txt, i) => { const c = document.createElement('span'); c.className = 'chip'; c.style.animationDelay = (i * 80) + 'ms'; c.textContent = txt; box.appendChild(c); });
+  }
 
-    const score = calcScore(peak), tier = tierOf(score);
+  function startCooldown(ms) {
+    const now = performance.now();
+    S.mode = 'cool'; S.coolStart = now; S.coolUntil = now + ms;
+    $('cool').classList.add('on'); $('coolFill').style.width = '0%';
+    $('stage').classList.remove('armed');
+  }
+
+  function rejectPunch(peak, imp, wave) {
+    startCooldown(800);
+    setTierColor('#ef4444');
+    retrigger($('flash'), 'go', 500);
+    drawWave(wave, '#ef4444');
+    setMetrics(['⚡ ' + peak.toFixed(0) + ' m/s²', '💪 ' + imp.toFixed(1) + ' enerji', '⏱ çok kısa']);
+    $('tier').classList.remove('show'); $('tierSub').textContent = '';
+    const st = $('stage'); st.classList.remove('hit'); retrigger(st, 'nope', 520);
+    setStatus('👆 Sarsıntı/dokunuş — yumruk at!', 'bad');
+    sfx.nope(); vib([60, 40, 60]);
+    S.last = { peak, imp, power: 0, score: 0 };
+    if ($('diag').classList.contains('show')) renderDiag();
+  }
+
+  function finishPunch() {
+    const peak = S.peak, imp = S.imp, wave = S.wave;
+    if (imp < CFG.MIN_IMPULSE) { rejectPunch(peak, imp, wave); return; }
+
+    // Güç = tepe ivme ile süre boyunca toplanan enerjinin karışımı: tek anlık sıçramalar skoru şişiremez
+    const power = 0.5 * Math.min(peak, CFG.PEAK_CAP) + 0.5 * imp * CFG.IMP_K;
+    const score = calcScore(power), ti = tierIdx(score), tier = TIERS[ti];
+    const p = clamp(power / CFG.METER_MAX, 0, 1);
     const isRecord = score > S.best, prevBest = S.best;
+    S.last = { peak, imp, power, score };
+
+    startCooldown(CFG.COOLDOWN_MS);
+    S.hold = p; S.holdUntil = performance.now() + CFG.COOLDOWN_MS + 500;
     setTierColor(tier.color);
 
-    // sayılar
     S.count++; S.total += score;
     $('sCount').textContent = S.count; bump($('sCount'));
     $('sAvg').textContent = Math.round(S.total / S.count); bump($('sAvg'));
     $('sPeak').textContent = peak.toFixed(1); bump($('sPeak'));
     animateScore(score);
 
-    // seviye yazısı
     const tierEl = $('tier');
     tierEl.textContent = tier.emoji + ' ' + tier.name;
     tierEl.classList.remove('show'); void tierEl.offsetWidth; tierEl.classList.add('show');
     $('tierSub').textContent = isRecord ? '✨ Yeni kişisel rekor!' : (prevBest ? 'Rekorun %' + Math.round(score / prevBest * 100) + "'si" : '');
+    setMetrics(['⚡ ' + peak.toFixed(0) + ' m/s²', '💪 ' + imp.toFixed(1) + ' enerji', '🎯 güç ' + power.toFixed(0)]);
+    drawWave(wave, tier.color);
 
-    // görsel efektler
     retrigger($('flash'), 'go', 500);
     retrigger($('glove'), 'hit', 420);
-    retrigger($('ring'), 'go', 650); retrigger($('ring2'), 'go', 750);
-    $('stage').classList.add('hit'); $('stage').classList.remove('armed');
-    if (!REDUCED) {
-      const app = $('app');
-      app.style.setProperty('--s', (3 + p * 13).toFixed(1));
-      retrigger(app, 'shake', 480);
-    }
+    retrigger($('ring'), 'go', 650); setTimeout(() => retrigger($('ring2'), 'go', 650), 120);
+    $('stage').classList.add('hit');
+    if (!REDUCED) { const app = $('app'); app.style.setProperty('--s', (3 + p * 13).toFixed(1)); retrigger(app, 'shake', 480); }
     const r = $('glove').getBoundingClientRect();
     burst(r.left + r.width / 2, r.top + r.height / 2, Math.round(18 + p * 70), tier.color, p);
 
-    // ses + titreşim
-    sfx.punch(p);
-    try { if (navigator.vibrate) navigator.vibrate([15, 8, clamp(25 + score * 0.02, 25, 140), 8, 40]); } catch {}
-
-    // durum
+    sfx.punch(p, ti); vib(tier.hap);
     setStatus('Bekle...', 'wait');
-    $('cool').classList.add('on'); $('coolFill').style.width = '0%';
-
     addHistory(score, tier.color, isRecord);
     if (isRecord) celebrate(score);
+    if ($('diag').classList.contains('show')) renderDiag();
   }
 
   function celebrate(score) {
@@ -486,17 +592,18 @@ button{font:inherit;color:#fff;cursor:pointer}
     setTimeout(() => {
       sfx.record(); confetti(150);
       const b = $('banner'); b.classList.add('show'); setTimeout(() => b.classList.remove('show'), 2300);
-      try { if (navigator.vibrate) navigator.vibrate([40, 40, 40, 40, 120]); } catch {}
+      vib([40, 40, 40, 40, 120]);
     }, 350);
   }
 
   function animateScore(target) {
     const el = $('score'), from = S.shown, dur = 750, t0 = performance.now();
+    let lastTick = 0;
     el.classList.add('live'); retrigger(el, 'pop', 520);
     (function step() {
-      const k = clamp((performance.now() - t0) / dur, 0, 1);
-      const v = from + (target - from) * (1 - Math.pow(1 - k, 3));
-      el.textContent = fmt(v);
+      const now = performance.now(), k = clamp((now - t0) / dur, 0, 1);
+      el.textContent = fmt(from + (target - from) * (1 - Math.pow(1 - k, 3)));
+      if (k < 1 && now - lastTick > 55) { lastTick = now; sfx.tick(k); }
       if (k < 1) requestAnimationFrame(step); else { el.textContent = fmt(target); S.shown = target; }
     })();
   }
@@ -508,43 +615,57 @@ button{font:inherit;color:#fff;cursor:pointer}
   }
   function renderHistory() {
     const list = $('historyList'); list.innerHTML = '';
-    if (!S.history.length) {
-      const e = document.createElement('div'); e.className = 'empty'; e.textContent = 'İlk yumruğunu bekliyorum...'; list.appendChild(e); return;
-    }
+    if (!S.history.length) { const e = document.createElement('div'); e.className = 'empty'; e.textContent = 'İlk yumruğunu bekliyorum...'; list.appendChild(e); return; }
     S.history.forEach((h, i) => {
       const d = document.createElement('div');
       d.className = 'hi' + (h.rec ? ' rec' : '');
       d.style.setProperty('--c', h.color);
       if (i > 0) d.style.animation = 'none';
-      d.innerHTML = '<b>' + fmt(h.score) + '</b><small>' +
-        h.t.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit', second: '2-digit' }) + '</small>';
+      d.innerHTML = '<b>' + fmt(h.score) + '</b><small>' + h.t.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit', second: '2-digit' }) + '</small>';
       list.appendChild(d);
     });
     list.scrollLeft = 0;
   }
 
-  // ===== İZİN / BAŞLATMA =====
-  async function requestPerm() {
-    const D = window.DeviceMotionEvent;
-    if (D && typeof D.requestPermission === 'function') {
-      try { return (await D.requestPermission()) === 'granted'; } catch { return false; }
-    }
-    return true;
+  // ===== CİHAZ TANIMA =====
+  function analyzeProfile() {
+    const P = S.prof;
+    const G = pct(P.gm, 0.5);
+    // Birim: yerçekimi ~9.81 m/s² olmalı. Cihaz g cinsinden (≈1) ya da başka ölçekte veriyorsa düzelt.
+    let scale = 1;
+    if (G > 0.3 && Math.abs(G - 9.80665) > 1.2) scale = clamp(9.80665 / G, 0.2, 12);
+    // Doğrudan ivme dinlenirken ~0 olmalı; büyükse yerçekimi karışmıştır
+    const natRest = P.nat.length ? pct(P.nat, 0.5) * scale : null;
+    let source = P.nat.length ? 'native' : 'derived';
+    if (natRest != null && natRest > 3 && P.der.length) source = 'derived';
+    if (source === 'derived' && !P.der.length) source = 'native';
+    const arr = (source === 'native' ? P.nat : P.der).map(v => v * scale);
+    const noise = pct(arr, 0.9);
+    const hz = P.dts.length ? Math.round(1000 / pct(P.dts, 0.5)) : 0;
+    return { G, scale, source, noise, hz };
   }
-  async function keepAwake() {
-    try { if ('wakeLock' in navigator) S.wakeLock = await navigator.wakeLock.request('screen'); } catch {}
+  function applyProfile(r) {
+    D.platform = detectPlatform(); D.G = r.G; D.unitScale = r.scale; D.source = r.source; D.switched = false;
+    D.noise = r.noise; D.hz = r.hz;
+    D.thr = clamp(Math.max(CFG.THRESHOLD, r.noise * 6), CFG.THRESHOLD, 22);
+    D.quality = (r.hz && r.hz < 25) ? 'zayıf' : (r.noise > 1.5 ? 'orta' : 'iyi');
+    S.g = null; S.buf = []; S.m1 = S.m2 = 0; S.lin = 0; S.natZero = 0; S.prof = null;
+    placeTick(); renderDiag();
+    $('sensInfo').textContent = '📡 ' + D.platform + ' · ' + D.hz + ' Hz · eşik ' + D.thr.toFixed(0) + ' · detay';
   }
 
-  async function countdown() {
-    const ov = $('count'), num = $('countNum');
-    ov.classList.remove('hide');
-    for (const n of ['3', '2', '1']) {
-      num.textContent = n; num.style.animation = 'none'; void num.offsetWidth; num.style.animation = '';
-      sfx.beep(false); await sleep(850);
-    }
-    num.textContent = 'VUR!'; num.style.animation = 'none'; void num.offsetWidth; num.style.animation = '';
-    sfx.beep(true); await sleep(650);
-    ov.classList.add('hide');
+  // ===== İZİN / BAŞLATMA =====
+  async function requestPerm() {
+    const DM = window.DeviceMotionEvent;
+    if (DM && typeof DM.requestPermission === 'function') { try { return (await DM.requestPermission()) === 'granted'; } catch { return false; } }
+    return true;
+  }
+  async function keepAwake() { try { if ('wakeLock' in navigator) S.wakeLock = await navigator.wakeLock.request('screen'); } catch {} }
+
+  function showNum(txt, cap) {
+    const num = $('countNum');
+    num.textContent = txt; num.style.animation = 'none'; void num.offsetWidth; num.style.animation = '';
+    if (cap != null) $('countCap').textContent = cap;
   }
 
   async function start() {
@@ -555,54 +676,74 @@ button{font:inherit;color:#fff;cursor:pointer}
 
     const btn = $('startBtn'); btn.disabled = true; btn.textContent = 'Açılıyor...';
     const ok = await requestPerm();
-    if (!ok) {
-      $('modal').classList.remove('hide');
-      btn.disabled = false; btn.textContent = '🚀 BAŞLA';
-      return;
-    }
+    if (!ok) { $('modal').classList.remove('hide'); btn.disabled = false; btn.textContent = '🚀 BAŞLA'; return; }
 
+    S.prof = { gm: [], nat: [], der: [], dts: [] };
+    S.lastT = performance.now(); S.evCount = 0; S.lastHzT = performance.now();
     window.addEventListener('devicemotion', onMotion);
-    S.ready = true; S.evCount = 0; S.lastHzT = performance.now();
+    S.ready = true;
     keepAwake();
     $('start').classList.add('hide');
 
-    await countdown();
-    S.armed = true; setReady();
+    // Geri sayım = cihaz tanıma süresi
+    $('count').classList.remove('hide');
+    for (const n of ['3', '2', '1']) {
+      showNum(n, n === '3' ? '📱 Telefonu sabit tut — cihazın tanınıyor...' : n === '2' ? '🔍 Sensör hızı ve birim ölçülüyor...' : '⚖️ Gürültü seviyesi ölçülüyor...');
+      sfx.beep(false); await sleep(850);
+    }
 
-    // 2 sn içinde hiç veri gelmezse kullanıcıyı uyar
-    setTimeout(() => { if (S.hz === 0 && S.evCount === 0) $('noDataWarn').classList.add('show'); }, 2000);
-    setTimeout(() => { if (S.hz > 0) $('noDataWarn').classList.remove('show'); }, 2600);
+    if (!S.prof.gm.length && !S.prof.nat.length) {
+      // Sensörden hiç veri gelmedi
+      showNum('⚠️', 'Sensörden veri gelmiyor. Chrome: Site ayarları → Hareket sensörleri → İzin ver. iPhone: Ayarlar → Safari → Hareket ve Yönelim Erişimi.');
+      await sleep(3500);
+    }
+
+    let res = analyzeProfile();
+    if (res.noise > 3) {
+      // Telefon hareket ediyordu: bir tur daha sabit tutmasını iste
+      S.prof = { gm: [], nat: [], der: [], dts: [] };
+      showNum('✋', 'Biraz daha sabit tut...'); sfx.beep(false);
+      await sleep(1700);
+      res = analyzeProfile();
+    }
+    applyProfile(res);
+    showNum('VUR!', '✓ ' + D.platform + ' tanındı · ' + (D.hz || '?') + ' Hz · ölçek ×' + D.unitScale.toFixed(2) + ' · kalite ' + D.quality);
+    sfx.ok(); sfx.beep(true); await sleep(1100);
+    $('count').classList.add('hide');
+
+    S.armed = true; setReady();
+    if (D.quality === 'zayıf') showWarn('⚠️ Cihazının sensör hızı düşük (' + D.hz + ' Hz). Bazı hızlı yumruklar kaçabilir.');
+    else if (D.quality === 'orta') showWarn('ℹ️ Sensör biraz gürültülü, eşik otomatik yükseltildi (' + D.thr.toFixed(0) + ' m/s²).');
+    setTimeout(() => { if (S.hz === 0 && S.evCount === 0) showWarn('⚠️ Sensörden veri gelmiyor. Chrome: Site ayarları → <b>Hareket sensörleri</b> → İzin ver.'); }, 2500);
   }
 
   function resetBest() {
     if (!confirm('Rekor ve oturum verileri silinsin mi?')) return;
     store.del('punch_best');
-    S.best = 0; S.history = []; S.count = 0; S.total = 0; S.shown = 0;
+    S.best = 0; S.history = []; S.count = 0; S.total = 0; S.shown = 0; S.last = null;
     $('score').textContent = '0000'; $('score').classList.remove('live');
     $('tier').classList.remove('show'); $('tier').textContent = ''; $('tierSub').textContent = '';
     $('sCount').textContent = '0'; $('sAvg').textContent = '0'; $('sPeak').textContent = '0.0';
-    setTierColor('#60a5fa'); updateBest(); renderHistory();
+    $('metrics').innerHTML = ''; $('wave').classList.remove('on');
+    setTierColor('#60a5fa'); updateBest(); renderHistory(); renderDiag();
   }
 
   function setMuteIcon() { $('muteBtn').textContent = muted ? '🔇' : '🔊'; }
 
-  // ===== OLAYLAR =====
   $('startBtn').addEventListener('click', start);
   $('grantBtn').addEventListener('click', () => { $('modal').classList.add('hide'); start(); });
   $('denyBtn').addEventListener('click', () => $('modal').classList.add('hide'));
   $('resetBtn').addEventListener('click', resetBest);
-  $('muteBtn').addEventListener('click', () => {
-    muted = !muted; store.set('punch_mute', muted ? '1' : '0'); setMuteIcon(); audioInit();
-    if (!muted) tone(660, 0.1, 'square', 0.1);
-  });
+  $('sensInfo').addEventListener('click', () => { renderDiag(); $('diag').classList.toggle('show'); });
+  $('muteBtn').addEventListener('click', () => { muted = !muted; store.set('punch_mute', muted ? '1' : '0'); setMuteIcon(); audioInit(); if (!muted) tone(660, 0.1, 'square', 0.1); });
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) { if (S.mode === 'rec') setReady(); }
     else if (S.ready) keepAwake();
   });
 
-  // ===== BAŞLANGIÇ =====
   if (!window.isSecureContext) $('httpsWarn').classList.add('show');
-  placeTick(); updateBest(); setMuteIcon(); renderHistory();
+  D.platform = detectPlatform();
+  placeTick(); updateBest(); setMuteIcon(); renderHistory(); renderDiag();
   requestAnimationFrame(loop);
 })();
 </script>
